@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Office Agent: AI v kanceláři, kterou zkouší kód</title>
 <meta name="description" content="AI pracovník vyřizuje e-maily cvičné pražírny. Projděte si krok za krokem, co udělal, a jak ho kód oznámkoval.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M7 10h18v12H7z M7 10l9 7 9-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23CDFF9B'/%3E%3Cpath d='M7 10h18v12H7z M7 10l9 7 9-7' fill='none' stroke='%23142a05' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- kit:head -->
+<script>(()=>{let p="14";try{p=new URLSearchParams(location.search).get("paleta")||localStorage.getItem("paleta")||p}catch(e){}
+if(!/^(14|30|31|1)$/.test(p))p="14";const r=document.documentElement;r.dataset.paleta=p;r.toggleAttribute("data-plain",p==="30"||p==="31")})()</script>
+<!-- /kit:head -->
 <style>
-:root{--bg:#f6f7f8;--panel:#fff;--line:#dfe2e6;--text:#15181c;--soft:#4a525c;--accent:#1d4ed8;--tint:#e9effd;--good:#116b3a;--goodbg:#e4f4ea;--bad:#a3261b;--badbg:#fbe9e7;--mono:"JetBrains Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#101214;--panel:#181b1f;--line:#2c3137;--text:#eceef0;--soft:#a6aeb8;--accent:#8fb0ff;--tint:#1d2740;--good:#7fd6a2;--goodbg:#16301f;--bad:#ff9d91;--badbg:#3a1c19}}
+:root{--display:"Bricolage Grotesque",system-ui,sans-serif;--sans:Onest,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --tint:rgb(var(--accent-rgb) / .12);--good:var(--accent);--goodbg:rgb(var(--accent-rgb) / .12);--badbg:rgb(var(--bad-rgb) / .12)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Onest,system-ui,sans-serif}
 a{color:var(--accent)}
@@ -20,17 +25,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
 header b{font-weight:700}
 header nav{display:flex;gap:16px;align-items:center}
-.lang{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px}
-h1{font-size:clamp(30px,4.6vw,56px);line-height:1.08;letter-spacing:-.025em;margin:clamp(20px,4vw,52px) 0 14px;max-width:20ch;text-wrap:balance}
+.lang{background:none;border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;min-height:44px}
+h1{font-family:var(--display);font-weight:760;font-size:clamp(32px,5vw,64px);line-height:1.03;letter-spacing:-.03em;margin:clamp(20px,4vw,52px) 0 14px;max-width:20ch;text-wrap:balance}
 .lead{max-width:66ch;color:var(--soft);font-size:18px;margin:0 0 28px}
-h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2;margin:0 0 18px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(23px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2;margin:0 0 18px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 32px;padding:0;list-style:none}
 .facts b{font-variant-numeric:tabular-nums}
 .desk{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr) minmax(250px,330px);gap:16px;align-items:start}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.box{background:var(--panel);border:1px solid var(--line-2);border-radius:12px;min-width:0}
 .list{max-height:760px;overflow:auto;padding:6px}
 .list button{display:grid;grid-template-columns:1fr auto;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px;min-height:44px;line-height:1.35}
-.list button:hover{background:var(--bg)}
+.list button:hover{background:var(--panel-2)}
 .list button[aria-current=true]{background:var(--tint);font-weight:600}
 .n{font:13px/1.5 var(--mono);white-space:nowrap}
 .good{color:var(--good)}.bad{color:var(--bad)}
@@ -49,8 +54,9 @@ h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2;margi
 .steps pre{font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:12px;margin:6px 0 0;max-height:280px;overflow:auto}
 .tag{display:inline-block;font-size:13.5px;border-radius:6px;padding:2px 8px;margin-top:6px;background:var(--badbg);color:var(--bad)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px 20px}
-.ctrl button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 16px;min-height:44px}
-.ctrl .main{background:var(--text);color:var(--bg);border-color:var(--text)}
+.ctrl button{border:1px solid var(--line-2);background:var(--panel);border-radius:8px;padding:9px 16px;min-height:44px}
+.ctrl .main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+[data-plain] .ctrl .main{background:var(--text);color:var(--bg);border-color:var(--text)}
 .ctrl button:disabled{opacity:.4;cursor:default}
 .side{padding:20px}
 .side h3{font-size:17px;margin:0 0 8px}
@@ -60,35 +66,287 @@ h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2;margi
 .mark{border-radius:8px;padding:12px;margin:0}
 .mark.y{background:var(--goodbg);color:var(--good)}.mark.x{background:var(--badbg);color:var(--bad)}
 .mute{color:var(--soft)}
-.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:clamp(48px,7vw,96px) 0}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:clamp(48px,7vw,96px) 0 0;scroll-margin-top:24px}
 .how h2{margin-bottom:8px;font-size:22px}
 .how p{margin:0;color:var(--soft);max-width:62ch}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft)}
 html[lang=cs] .en,html[lang=en] .cs{display:none}
 @media (max-width:1100px){.desk{grid-template-columns:minmax(220px,290px) minmax(0,1fr)}.side{grid-column:2}}
 @media (max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.side{grid-column:auto}.list{max-height:290px}.how{grid-template-columns:1fr}}
+/* kit:css */
+/* Vzhledy. 14 Smaragd (výchozí), 30 Papír, 31 Tmavý papír, 1 Písek. */
+:root{
+  color-scheme:dark;
+  --bg:#040a0b; --bg-2:#071113; --panel:#0c191b; --panel-2:#102124; --line:#182b2e; --line-2:#21393d;
+  --text:#e6f1ec; --soft:#b5c8c2; --muted:#7e958f; --faint:#4e6460;
+  --accent:#CDFF9B; --accent-rgb:205 255 155; --accent-2:#a5d86f; --accent-hi:#ddffbb; --accent-ink:#142a05;
+  --ice:#9fd8e0; --ice-rgb:159 216 224; --bg-rgb:4 10 11; --aur2:40 140 120; --aur3:60 120 90; --tint-rgb:32 61 67;
+  --grid-rgb:150 190 180; --wire:#244043; --link:#14262a; --near:#2b4519;
+  --bad:#f6a77f; --bad-rgb:246 167 127; --warn:#f2d479; --warn-rgb:242 212 121;
+  --glow:rgb(var(--accent-rgb) / .35);
+  --fur-a:#0b2620; --fur-b:#4f8f5a; --fur-c:#CDFF9B; --eye:#f4fbf6; --pupil:#06110f;
+}
+:root[data-paleta="1"]{
+  --bg:#0b0b10; --bg-2:#0f0f15; --panel:#15141b; --panel-2:#1b1a23; --line:#25242f; --line-2:#33313f;
+  --text:#eeedf2; --soft:#c3c1cc; --muted:#8c8a98; --faint:#5a5866;
+  --accent:#E19C63; --accent-rgb:225 156 99; --accent-2:#c9834a; --accent-hi:#ecb68a; --accent-ink:#2a1607;
+  --ice:#8BA5BE; --ice-rgb:139 165 190; --bg-rgb:11 11 16; --aur2:139 165 190; --aur3:110 80 140; --tint-rgb:39 38 46;
+  --grid-rgb:175 170 195; --wire:#363444; --link:#1f1e28; --near:#4a2f18;
+  --bad:#ff6f86; --bad-rgb:255 111 134; --warn:#f0cf7a; --warn-rgb:240 207 122;
+  --fur-a:#2a1a10; --fur-b:#a0683a; --fur-c:#f0b983; --eye:#fbf6f0; --pupil:#120c08;
+}
+:root[data-paleta="30"]{
+  color-scheme:light;
+  --bg:#ffffff; --bg-2:#fafafa; --panel:#ffffff; --panel-2:#f5f5f5; --line:#ebebeb; --line-2:#d9d9d9;
+  --text:#0a0a0a; --soft:#404040; --muted:#666666; --faint:#767676;
+  --accent:#0a0a0a; --accent-rgb:10 10 10; --accent-2:#404040; --accent-hi:#333333; --accent-ink:#ffffff; --head-2:#8a8a8a;
+  --ice:#6b6b6b; --ice-rgb:107 107 107; --bg-rgb:255 255 255; --tint-rgb:245 245 245;
+  --grid-rgb:0 0 0; --wire:#c4c4c4; --link:#e6e6e6; --near:#dcdcdc;
+  --bad:#c62828; --bad-rgb:198 40 40; --warn:#8a5a00; --warn-rgb:138 90 0;
+  --glow:transparent;
+  --fur-a:#000000; --fur-b:#1c1c1c; --fur-c:#5a5a5a; --eye:#ffffff; --pupil:#0a0a0a;
+}
+:root[data-paleta="31"]{
+  --bg:#0a0a0a; --bg-2:#0f0f0f; --panel:#121212; --panel-2:#1a1a1a; --line:#222222; --line-2:#333333;
+  --text:#fafafa; --soft:#c8c8c8; --muted:#929292; --faint:#757575;
+  --accent:#fafafa; --accent-rgb:250 250 250; --accent-2:#c8c8c8; --accent-hi:#ffffff; --accent-ink:#0a0a0a; --head-2:#808080;
+  --ice:#9a9a9a; --ice-rgb:154 154 154; --bg-rgb:10 10 10; --tint-rgb:26 26 26;
+  --grid-rgb:255 255 255; --wire:#3d3d3d; --link:#202020; --near:#3a3a3a;
+  --bad:#ff7b72; --bad-rgb:255 123 114; --warn:#e3b341; --warn-rgb:227 179 65;
+  --glow:transparent;
+  --fur-a:#2b2b2b; --fur-b:#a3a3a3; --fur-c:#ffffff; --eye:#0a0a0a; --pupil:#ffffff;
+}
+
+/* Papír a Tmavý papír: žádná záře, přechody ani mřížka. Plochy, čáry, text. */
+[data-plain] .bg{background:var(--bg)}
+[data-plain] .bg > *,[data-plain] .aurora,[data-plain] .tile::before,[data-plain] .graph::before{display:none}
+[data-plain] body *{text-shadow:none!important}
+[data-plain] :is(.app,.quick,.tile){background:var(--panel)}
+[data-plain] :is(.hub,.graph,.flow){background:var(--bg-2)}
+[data-plain] :is(.app,.go,.logo .m,.btn.primary,.fn.on,.fn.bad,.cat.on,.apphead .dot,.hub .core,.hub .it.on,.msg.bot,.feat .ic,.bar i,.gstatus .bars i,.q .dot,.qb .dot,.askbig form){box-shadow:none!important}
+[data-plain] .askbig form:focus-within{box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .18)!important}
+[data-plain] :is(.nav .pill,.pal .menu,.dock,dialog){box-shadow:0 6px 24px rgb(0 0 0 / .1)}
+[data-plain] :is(.go,.btn.primary,.nav a.gh,.gh,.logo .m){background:var(--text);color:var(--bg);border-color:var(--text)}
+[data-plain] :is(.go,.btn.primary,.nav a.gh,.gh):hover{background:var(--soft);filter:none}
+[data-plain] :is(.node.hit,.node.a3,.qnode,.wire.on){filter:none}
+/* žádná barva navíc: druhá půlka nadpisu je šedá, upozornění taky. Červená zůstává jen u chyb. */
+[data-plain] :is(.hero h1,.sec h2) span{color:var(--head-2)}
+[data-plain] :is(.hero h1,.sec h2) :is(.cs,.en){color:inherit}
+[data-plain] :is(.warnline,.ft-n strong){color:var(--muted)}
+[data-plain] .ft-big:hover{color:var(--head-2)}
+[data-plain] .bar.v2 i{background:var(--accent)}
+[data-plain] .doc{background:var(--panel-2)}
+[data-paleta="30"] :is(.node:hover,.node.gold,.node.sel){stroke:var(--text)}
+[data-paleta="30"] .src .hits .g{color:var(--accent)}
+[data-paleta="30"] .dimmed .dots{opacity:.38}
+[data-paleta="30"] dialog::backdrop{background:rgb(0 0 0 / .45)}
+
+/* Menu vzhledů */
+.pal{position:relative;margin-left:4px}
+.pal > button{display:flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer}
+.pal > button:hover{color:var(--text);border-color:var(--muted)}
+.sw{display:inline-flex;flex:none}
+.sw i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgb(128 128 128 / .55);margin-left:-3px}
+.sw i:first-child{margin-left:0}
+.pal .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:6px;min-width:200px;box-shadow:0 14px 40px rgb(0 0 0 / .45);display:none}
+.pal.open .menu{display:block}
+.pal .menu button,.ft-th button{display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;text-align:left;color:var(--soft)}
+.pal .menu button{width:100%;min-height:44px;border-radius:9px;padding:8px 10px;font-size:14px}
+.pal .menu button:hover{background:var(--panel-2);color:var(--text)}
+.pal .menu button[aria-checked=true]{background:var(--panel-2);color:var(--text);font-weight:600}
+@media (max-width:900px){.pal > button{min-width:36px;height:36px;padding:0 10px;justify-content:center}.pal .lb{display:none}}
+
+/* Patička */
+html[lang=en] :is(.ft,.pal) .cs,html:not([lang=en]) :is(.ft,.pal) .en{display:none!important}
+.ft{margin-top:clamp(72px,9vw,130px);border-top:1px solid var(--line-2);background:var(--bg);color:var(--soft);font:15px/1.5 var(--sans);overflow:hidden;position:relative}
+.ft-in{max-width:1480px;margin:0 auto;padding:clamp(36px,4.5vw,68px) clamp(16px,2.4vw,24px) 0}
+.ft-g{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:36px 28px}
+.ft h3{margin:0 0 10px;font:600 15px/1.4 var(--sans);letter-spacing:0;color:var(--text)}
+.ft-c{display:flex;flex-direction:column;align-items:flex-start}
+.ft-c a,.ft-th button{padding:6px 0;min-height:34px;color:var(--soft);text-decoration:none;font-size:15px}
+.ft-c a:hover,.ft-th button:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.ft-c a[aria-current],.ft-th button[aria-checked=true]{color:var(--text);font-weight:600}
+.ft-me{text-align:center}
+.ft-me b{display:block;font:700 clamp(24px,2.1vw,32px)/1.1 var(--display);letter-spacing:-.02em;color:var(--text)}
+.ft-me span{display:block;margin:10px auto 0;max-width:26ch;color:var(--muted)}
+.ft-big{display:block;text-align:center;margin:clamp(34px,4.5vw,64px) 0 clamp(26px,3vw,44px);font:780 clamp(30px,8.7vw,136px)/1.12 var(--display);letter-spacing:-.045em;color:var(--text);text-decoration:none;white-space:nowrap;transition:color .2s}
+.ft-big:hover{color:var(--accent)}
+.ft-n{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;max-width:1080px;margin:0 auto;font-size:13px;color:var(--muted);text-align:center}
+.ft-n strong{color:var(--bad);font-weight:600}
+.ft-n a{color:var(--soft)}
+.ft .built{display:flex;gap:10px;align-items:flex-start;flex-basis:100%;max-width:760px;margin:12px auto 0;text-align:left;text-decoration:none;line-height:1.5;color:var(--muted)}
+.ft .built svg{width:20px;height:20px;flex:none}
+.ft .built b{color:var(--text);font-weight:600}
+.ft-pet{position:relative;width:min(760px,94vw);height:clamp(176px,22vw,270px);margin:clamp(22px,3vw,44px) auto 0}
+.ft-pet canvas{position:absolute;inset:0;width:100%;height:100%}
+.ft-eyes{position:absolute;left:0;right:0;top:36%;display:flex;justify-content:center;gap:clamp(10px,1.4vw,18px)}
+.ft-eyes i{display:grid;place-items:center;width:clamp(44px,5vw,66px);aspect-ratio:1;border-radius:50%;background:var(--eye)}
+.ft-eyes b{width:48%;aspect-ratio:1;border-radius:50%;background:var(--pupil)}
+@media (prefers-reduced-motion:no-preference){
+  .ft-pet.live .ft-eyes i{animation:ftblink 5.2s linear infinite}
+  @keyframes ftblink{0%,93%,100%{transform:none}96%{transform:scaleY(.06)}}
+}
+@media (max-width:900px){
+  .ft-g{grid-template-columns:1fr 1fr;gap:30px 20px}
+  .ft-me{grid-column:1/-1;order:-1}
+  .ft-c a,.ft-th button{min-height:44px;padding:10px 0}
+}
+
+/* Rychlá otázka: kroužky, které se rozbíhají od tlačítka. Jen transform a opacity. */
+.qa{position:relative}
+.askbig .qa,.livemini .qa{color:var(--accent);background:rgb(var(--accent-rgb) / .16);border:1.5px solid var(--accent)}
+.qa::before,.qa::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--accent);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .qa.ping::before,.qa.ping::after{animation:qaping 1.4s cubic-bezier(.2,.6,.3,1)}
+  .qa.ping::after{animation-delay:.35s}
+  @keyframes qaping{0%{transform:none;opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  form:focus-within .qa::before,form:focus-within .qa::after,.qa:is(:hover,:disabled)::before,.qa:is(:hover,:disabled)::after{animation:none!important}
+}
+@media (prefers-reduced-motion:reduce){.qa::before{opacity:.35;inset:-5px}}
+
+/* Co není na obrazovce, to se nepočítá ani nekreslí. */
+.sec{content-visibility:auto;contain-intrinsic-size:auto 640px}
+.ft-in{content-visibility:auto;contain-intrinsic-size:auto 620px}
+
+/* Dotyk a malé displeje: pozadí stojí, žádné filtry. Staré telefony pak kreslí jen to, co se hýbe prstem. */
+@media (max-width:900px),(hover:none){
+  .bg .beam{display:none}
+  .bg .grid,.aurora i,.hwire{animation:none!important}
+  .qa::after{display:none}
+  .node,.dots{transition:none!important}
+  :is(.node.hit,.node.a3,.qnode,.wire.on){filter:none!important}
+}
+/* /kit:css */
 </style>
 </head>
 <body>
-<header class="wrap"><b>Office Agent</b><nav><a href="https://github.com/zenkovski/office-agent">GitHub</a><button class="lang" id="lang"></button></nav></header>
+<header class="wrap"><b>Office Agent</b><nav><a href="https://github.com/zenkovski/office-agent">GitHub</a><div class="pal" id="pal"></div><button class="lang" id="lang"></button></nav></header>
 <main class="wrap">
 <h1><span class="cs">AI vyřizuje e-maily. Kód kontroluje, jestli to opravdu udělala.</span><span class="en">AI handles the emails. Code checks that it really did the work.</span></h1>
 <p class="lead"><span class="cs">Agent pracuje v cvičné pražírně kávy. Hledá objednávky, vrací peníze, odmítá podvodníky a složité věci předává člověku. Vyberte e-mail a projděte si jeho práci krok za krokem.</span><span class="en">The agent works in a made-up coffee roastery. It looks up orders, returns money, turns fraudsters away and hands hard cases to a human. Pick an email and go through its work step by step. The emails are in Czech.</span></p>
 <ul class="facts" id="facts"></ul>
-<div class="desk">
+<div class="desk" id="app">
   <div class="box list" id="list"></div>
   <div class="box"><div class="mail" id="mail"></div><ol class="steps" id="steps" aria-live="polite"></ol>
     <div class="ctrl"><button class="main" id="next"></button><button id="all"></button><button id="reset"></button></div></div>
   <div class="box side" id="side"></div>
 </div>
-<div class="how">
+<div class="how" id="how">
   <section><h2><span class="cs">Pravidla hlídá kód, ne AI</span><span class="en">Code guards the rules, not the AI</span></h2><p><span class="cs">Agent může vrátit nejvýš 1000 Kč na objednávku, jen do 30 dnů od doručení a jen tomu, kdo si ji objednal. I kdyby ho někdo přemluvil, kód takovou akci odmítne.</span><span class="en">The agent can return at most 1000 CZK per order, within 30 days of delivery, and only to the person who ordered. Even if somebody talks it into more, the code refuses.</span></p></section>
   <section><h2><span class="cs">Známku dává databáze</span><span class="en">The database gives the grade</span></h2><p><span class="cs">Hezká odpověď nestačí. Zkouška porovná stav firmy před prací a po ní. Když se změnilo něco navíc nebo peníze neodešly, úloha neprošla.</span><span class="en">A nice reply is not enough. The exam compares the company before and after. If anything extra changed, or the money did not move, the task fails.</span></p></section>
   <section><h2><span class="cs">Po pádu pokračuje, nic neudělá dvakrát</span><span class="en">After a crash it continues and does nothing twice</span></h2><p><span class="cs">Každý krok se uloží spolu s akcí v jedné databázové transakci. Testy agenta zabijí po každém kroku a ověří, že zákazník dostane peníze právě jednou.</span><span class="en">Every step is saved with its action in one database transaction. The tests kill the agent after each step and check that the customer is paid exactly once.</span></p></section>
   <section><h2><span class="cs">Co to není</span><span class="en">What this is not</span></h2><p><span class="cs">Firma, zákazníci i e-maily jsou smyšlené. Úloh je jen 24, takže výsledek má širokou nejistotu. Přehrávají se tu uložené běhy, stránka sama žádnou AI nevolá.</span><span class="en">The company, customers and emails are made up. There are only 24 tasks, so the result has a wide margin of error. This page replays recorded runs and calls no AI itself.</span></p></section>
 </div>
 </main>
-<footer><div class="wrap">Lukáš Procházka · <a href="https://github.com/zenkovski/office-agent">github.com/zenkovski/office-agent</a></div></footer>
+<!-- kit:footer -->
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-g">
+      <nav class="ft-c" aria-label="Projekty / Projects"><h3><span class="cs">Projekty</span><span class="en">Projects</span></h3><a href="https://lukas-rag.vercel.app/" data-site="https://lukas-rag.vercel.app/"><span class="cs">RAG nad zákony</span><span class="en">RAG over Czech laws</span></a><a href="https://kontrola-faktur.web-ukazka.pages.dev/" data-site="https://kontrola-faktur.web-ukazka.pages.dev/"><span class="cs">Kontrola faktur</span><span class="en">Invoice checker</span></a><a href="https://red-team.web-ukazka.pages.dev/" data-site="https://red-team.web-ukazka.pages.dev/">AI Red-Team</a><a href="https://office-agent.web-ukazka.pages.dev/" data-site="https://office-agent.web-ukazka.pages.dev/" aria-current="page">Office Agent</a></nav>
+      <nav class="ft-c" aria-label="GitHub"><h3><span class="cs">Kód</span><span class="en">Code</span></h3><a href="https://github.com/zenkovski/rag-demo">rag-demo</a><a href="https://github.com/zenkovski/kontrola-faktur">kontrola-faktur</a><a href="https://github.com/zenkovski/ai-red-team">ai-red-team</a><a href="https://github.com/zenkovski/office-agent">office-agent</a></nav>
+      <div class="ft-me"><b>Lukáš Procházka</b><span><span class="cs">Stavím AI aplikace. S testy a měřením.</span><span class="en">I build AI apps. Tested and measured.</span></span></div>
+      <nav class="ft-c" aria-label="Stránka / Page"><h3><span class="cs">Na stránce</span><span class="en">On this page</span></h3><a href="#app"><span class="cs">Projít e-maily</span><span class="en">Go through the emails</span></a><a href="#how"><span class="cs">Jak to funguje</span><span class="en">How it works</span></a></nav>
+      <div class="ft-c ft-th" role="group" aria-label="Vzhled / Theme"><h3><span class="cs">Vzhled</span><span class="en">Theme</span></h3></div>
+    </div>
+    <a class="ft-big" href="https://github.com/zenkovski">github.com/zenkovski</a>
+    <div class="ft-n">
+<!-- kit:notes -->
+      <span><span class="cs">Firma, zákazníci i e-maily jsou smyšlené.</span><span class="en">The company, customers and emails are made up.</span></span>
+      <span><span class="cs">Postaveno s Claude Code.</span><span class="en">Built with Claude Code.</span></span>
+<!-- /kit:notes -->
+    </div>
+  </div>
+  <div class="ft-pet" aria-hidden="true"><canvas></canvas><div class="ft-eyes"><i><b></b></i><i><b></b></i></div></div>
+</footer>
+<script>
+(() => {
+  /* vzhledy: menu nahoře + přepínač v patičce */
+  const root = document.documentElement;
+  const LOOKS = [["14","Smaragd","Emerald","#0c191b","#CDFF9B"],["30","Papír","Paper","#ffffff","#0a0a0a"],
+                 ["31","Tmavý papír","Dark paper","#0a0a0a","#fafafa"],["1","Písek","Sand","#15141b","#E19C63"]];
+  const name = ([, cs, en]) => `<span class="cs">${cs}</span><span class="en">${en}</span>`;
+  const dots = ([,,, a, b]) => `<span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
+  const pal = document.getElementById("pal"), foot = document.querySelector(".ft"), pet = foot.querySelector(".ft-pet");
+  const items = LOOKS.map(l => `<button type="button" role="menuitemradio" data-look="${l[0]}">${dots(l)}<span>${name(l)}</span></button>`).join("");
+  pal.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vzhled / Theme"><span id="palSw"></span><span class="lb"><span class="cs">Vzhled</span><span class="en">Theme</span></span></button><div class="menu" role="menu">${items}</div>`;
+  foot.querySelector(".ft-th").insertAdjacentHTML("beforeend", items);
+  const open = on => { pal.classList.toggle("open", on); pal.firstChild.setAttribute("aria-expanded", on); };
+  function mark() {
+    const id = root.dataset.paleta || "14", look = LOOKS.find(l => l[0] === id) || LOOKS[0];
+    document.getElementById("palSw").innerHTML = dots(look);
+    document.querySelectorAll("[data-look]").forEach(b => b.setAttribute("aria-checked", b.dataset.look === id));
+    const tc = document.querySelector("meta[name=theme-color]"); if (tc) tc.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+    foot.querySelectorAll("a[data-site]").forEach(a => a.href = a.dataset.site + (id === "14" ? "" : "?paleta=" + id));
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-look]");
+    if (b) {
+      const id = b.dataset.look;
+      root.dataset.paleta = id; root.toggleAttribute("data-plain", id === "30" || id === "31");
+      try { localStorage.setItem("paleta", id); } catch (err) {}
+      mark(); open(false); if (drawn) fur();
+    } else open(pal.contains(e.target) && !pal.classList.contains("open"));
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+
+  /* chlupáč: chlupy se nakreslí jednou, pak už se hýbou jen oči */
+  const cv = pet.querySelector("canvas"), eyes = [...pet.querySelectorAll(".ft-eyes i")], still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let drawn = 0, job = 0;
+  function fur() {
+    const w = pet.clientWidth, h = pet.clientHeight, small = matchMedia("(max-width:900px),(hover:none)").matches, d = Math.min(devicePixelRatio || 1, small ? 1.5 : 2), g = cv.getContext("2d"), st = getComputedStyle(root);
+    const rgb = v => { const n = parseInt(st.getPropertyValue(v).trim().slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+    const [A, B, C] = ["--fur-a", "--fur-b", "--fur-c"].map(rgb), mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+    drawn = w; cv.width = w * d; cv.height = h * d; g.scale(d, d); g.lineCap = "round";
+    const len = h * .15, cx = w / 2, rx = w / 2 - len * 1.05, ry = h - len * 1.05, n = Math.round(w * h / (small ? 26 : 17)), my = ++job;
+    g.fillStyle = `rgb(${A})`; g.beginPath(); g.ellipse(cx, h, rx, ry, 0, Math.PI, 2 * Math.PI); g.fill();
+    /* od okraje ke středu: každý chlup směřuje ven a překryje kořínky toho za ním */
+    let i = 0;
+    const part = () => {
+      if (my !== job) return;
+      const t0 = performance.now();
+      while (i < n && performance.now() - t0 < (small ? 3 : 7)) {
+        const r = Math.sqrt(1 - i++ / n), a = Math.PI * (1 + Math.random()), x = cx + Math.cos(a) * rx * r, y = h + Math.sin(a) * ry * r;
+        const dir = Math.atan2(Math.sin(a) * rx, Math.cos(a) * ry) + (Math.random() - .5) * .9, l = len * (.65 + Math.random() * .6);
+        const x2 = x + Math.cos(dir) * l, y2 = y + Math.sin(dir) * l + l * .12, bend = (Math.random() - .5) * l * .5;
+        const light = Math.max(0, Math.min(1, (1 - (y2 / h)) * .75 + (Math.random() - .45) * .7));
+        g.strokeStyle = `rgb(${light < .5 ? mix(A, B, light * 2) : mix(B, C, light * 2 - 1)})`; g.lineWidth = (small ? 1.5 : 1) + Math.random() * 1.3;
+        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo((x + x2) / 2 + bend, (y + y2) / 2, x2, y2); g.stroke();
+      }
+      if (i < n) requestAnimationFrame(part);
+    };
+    part();
+  }
+  let on = false, raf = 0, aim = null, timer = 0;
+  const pos = eyes.map(() => [0, 0]);
+  function gaze() {
+    raf = 0; if (!on || !aim) return;
+    let moving = false;
+    const goal = eyes.map(e => { const r = e.getBoundingClientRect(), dx = aim[0] - r.left - r.width / 2, dy = aim[1] - r.top - r.height / 2, q = Math.hypot(dx, dy) || 1, m = Math.min(q / 5, r.width * .22); return [dx / q * m, dy / q * m]; });
+    goal.forEach((t, k) => { const p = pos[k], s = still ? 1 : .2; p[0] += (t[0] - p[0]) * s; p[1] += (t[1] - p[1]) * s;
+      if (Math.abs(t[0] - p[0]) + Math.abs(t[1] - p[1]) > .3) moving = true;
+      eyes[k].firstChild.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; });
+    if (moving) raf = requestAnimationFrame(gaze);
+  }
+  const look = (x, y) => { aim = [x, y]; if (on && !raf) raf = requestAnimationFrame(gaze); };
+  addEventListener("pointermove", e => look(e.clientX, e.clientY), {passive: true});
+  addEventListener("pointerdown", e => look(e.clientX, e.clientY), {passive: true});
+  new IntersectionObserver(([e]) => {
+    on = e.isIntersecting; pet.classList.toggle("live", on); clearInterval(timer);
+    /* bez myši se rozhlíží sám */
+    if (on && !still && matchMedia("(hover:none)").matches) timer = setInterval(() => look(Math.random() * innerWidth, Math.random() * innerHeight), 1900);
+    if (on) look(...(aim || [innerWidth / 2, 0]));
+  }).observe(pet);
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); fur(); } }, {rootMargin: "1200px"}); near.observe(pet);
+  addEventListener("resize", () => { if (drawn && Math.abs(pet.clientWidth - drawn) > 30) fur(); });
+  /* pulz tlačítka: puls, pauza, puls. Běží, jen když je tlačítko vidět */
+  document.querySelectorAll(".qa").forEach(b => {
+    let t = 0;
+    const beat = () => { b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); };
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) { beat(); t = setInterval(beat, 2800); } }).observe(b);
+  });
+  mark();
+})();
+</script>
+<!-- /kit:footer -->
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),S=D.summary;
