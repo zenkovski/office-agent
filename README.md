@@ -5,6 +5,8 @@ cancels, refunds, answers questions, turns fraudsters away and hands hard cases 
 
 The interesting part is not that it writes nice replies. It is that **code decides what it may do, and code checks what it really did**.
 
+**[Watch the agent work, email by email](https://zenkovski.github.io/office-agent/)** (a recording of the real exam run)
+
 > **Demo project.** The company, customers, orders and emails are invented. Nothing is connected to a real shop.
 
 ## Result
