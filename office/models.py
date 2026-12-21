@@ -1,0 +1,78 @@
+"""Where decisions come from: Claude (through the Claude Code CLI) or a recorded cache."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import threading
+from pathlib import Path
+
+from .agent import ACTION_SCHEMA
+
+
+class CacheMiss(RuntimeError):
+    """Offline run, but this exact situation was never recorded (a prompt, tool or task changed)."""
+
+
+class ModelError(RuntimeError):
+    pass
+
+
+def ask_claude(model: str, system: str, user: str) -> dict:
+    """One decision. No built-in tools, no user settings, no memory: the model sees only our two texts."""
+    exe = shutil.which("claude")
+    if not exe:
+        raise ModelError("the 'claude' command is not installed")
+    env = {k: v for k, v in os.environ.items() if k != "ELECTRON_RUN_AS_NODE"}
+    with tempfile.TemporaryDirectory() as empty:
+        out = subprocess.run(
+            [exe, "-p", "--model", model, "--safe-mode", "--tools", "", "--no-session-persistence",
+             "--system-prompt", system, "--json-schema", json.dumps(ACTION_SCHEMA), "--output-format", "json"],
+            input=user, cwd=empty, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=180)
+    try:
+        data = json.loads(out.stdout)
+    except json.JSONDecodeError as e:
+        raise ModelError(f"claude returned no JSON: {(out.stderr or out.stdout)[-300:]}") from e
+    action = data.get("structured_output")
+    if data.get("is_error") or not isinstance(action, dict):
+        raise ModelError(f"claude failed: {str(data.get('result'))[:300]}")
+    return {"action": action, "seconds": round(data.get("duration_ms", 0) / 1000, 2),
+            "list_price_usd": data.get("total_cost_usd", 0)}
+
+
+class Cached:
+    """Records every decision under a hash of everything the model saw. Same situation -> same answer, for free."""
+
+    _lock = threading.Lock()
+    _files: dict[Path, dict] = {}
+
+    def __init__(self, model: str, trial: int, root: Path, offline: bool, ask=ask_claude):
+        self.model, self.trial, self.offline, self.ask = model, trial, offline, ask
+        self.path = root / f"{model}.json"
+        self.used: list[dict] = []
+        with self._lock:
+            if self.path not in self._files:
+                self._files[self.path] = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+            self.store = self._files[self.path]
+
+    def __call__(self, system: str, user: str) -> dict:
+        key = hashlib.sha256(json.dumps([self.model, self.trial, system, user]).encode()).hexdigest()[:20]
+        entry = self.store.get(key)
+        if entry is None:
+            if self.offline:
+                raise CacheMiss(f"{self.model} trial {self.trial}: situation {key} is not recorded")
+            try:
+                entry = self.ask(self.model, system, user)
+            except (ModelError, subprocess.TimeoutExpired):
+                entry = self.ask(self.model, system, user)  # one retry, then the run fails loudly
+            with self._lock:
+                self.store[key] = entry
+                tmp = self.path.with_suffix(".tmp")
+                self.path.parent.mkdir(parents=True, exist_ok=True)
+                tmp.write_text(json.dumps(self.store, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+                tmp.replace(self.path)
+        self.used.append(entry)
+        return entry["action"]

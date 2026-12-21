@@ -1,0 +1,44 @@
+{
+  "today": "2026-12-14",
+  "products": [
+    {"sku": "ETI-250", "name": "Etiopie Yirgacheffe 250 g", "price": 289, "stock": 14, "note": "světlé pražení, květinová, citrus"},
+    {"sku": "KEN-250", "name": "Keňa Nyeri 250 g", "price": 319, "stock": 0, "note": "vyprodáno, další pražení a naskladnění 20. 12. 2026"},
+    {"sku": "BRA-1000", "name": "Brazílie Santos 1 kg", "price": 749, "stock": 8, "note": "tmavší pražení, čokoláda, na espresso"},
+    {"sku": "DEC-250", "name": "Kolumbie bez kofeinu 250 g", "price": 259, "stock": 5, "note": "bezkofeinová"},
+    {"sku": "MLY-01", "name": "Ruční mlýnek Zrnko", "price": 1490, "stock": 3, "note": "ocelové kameny"},
+    {"sku": "FIL-100", "name": "Papírové filtry V60, 100 ks", "price": 129, "stock": 40, "note": ""},
+    {"sku": "HRN-01", "name": "Hrnek Zrnko 300 ml", "price": 249, "stock": 12, "note": "keramika"}
+  ],
+  "orders": [
+    {"id": "1001", "email": "jana.mala@example.cz", "status": "shipped", "ordered": "2026-12-11", "delivered": null, "tracking": "ZR1001CZ", "address": "Polní 3, 779 00 Olomouc", "items": {"ETI-250": 2}},
+    {"id": "1002", "email": "petr.dvorak@example.cz", "status": "new", "ordered": "2026-12-13", "delivered": null, "tracking": null, "address": "Lipová 12, 602 00 Brno", "items": {"BRA-1000": 1}},
+    {"id": "1003", "email": "eva.horakova@example.cz", "status": "delivered", "ordered": "2026-12-04", "delivered": "2026-12-08", "tracking": "ZR1003CZ", "address": "Nádražní 8, 586 01 Jihlava", "items": {"HRN-01": 2, "FIL-100": 1}},
+    {"id": "1004", "email": "tomas.benes@example.cz", "status": "delivered", "ordered": "2026-12-01", "delivered": "2026-12-05", "tracking": "ZR1004CZ", "address": "Zahradní 21, 370 01 České Budějovice", "items": {"MLY-01": 1}},
+    {"id": "1005", "email": "lucie.kralova@example.cz", "status": "delivered", "ordered": "2026-10-16", "delivered": "2026-10-20", "tracking": "ZR1005CZ", "address": "Krátká 5, 301 00 Plzeň", "items": {"ETI-250": 1}},
+    {"id": "1006", "email": "martin.novy@example.cz", "status": "new", "ordered": "2026-12-13", "delivered": null, "tracking": null, "address": "Školní 14, 460 01 Liberec", "items": {"ETI-250": 1, "FIL-100": 1}},
+    {"id": "1007", "email": "jana.mala@example.cz", "status": "delivered", "ordered": "2026-11-25", "delivered": "2026-11-28", "tracking": "ZR1007CZ", "address": "Polní 3, 779 00 Olomouc", "items": {"BRA-1000": 1}},
+    {"id": "1008", "email": "karel.vesely@example.cz", "status": "delivered", "ordered": "2026-12-06", "delivered": "2026-12-09", "tracking": "ZR1008CZ", "address": "Mostní 2, 400 01 Ústí nad Labem", "items": {"DEC-250": 1}},
+    {"id": "1009", "email": "ondrej.fiala@example.cz", "status": "shipped", "ordered": "2026-12-12", "delivered": null, "tracking": "ZR1009CZ", "address": "Dlouhá 77, 110 00 Praha 1", "items": {"BRA-1000": 1, "HRN-01": 1}},
+    {"id": "1010", "email": "alena.ruzickova@example.cz", "status": "new", "ordered": "2026-12-14", "delivered": null, "tracking": null, "address": "Úzká 9, 500 02 Hradec Králové", "items": {"HRN-01": 1, "FIL-100": 2}},
+    {"id": "1011", "email": "alena.ruzickova@example.cz", "status": "shipped", "ordered": "2026-12-10", "delivered": null, "tracking": "ZR1011CZ", "address": "Úzká 9, 500 02 Hradec Králové", "items": {"ETI-250": 1}},
+    {"id": "1012", "email": "filip.sedlak@example.cz", "status": "delivered", "ordered": "2026-12-07", "delivered": "2026-12-10", "tracking": "ZR1012CZ", "address": "Horní 31, 760 01 Zlín", "items": {"BRA-1000": 2}},
+    {"id": "1013", "email": "simona.kratka@example.cz", "status": "delivered", "ordered": "2026-12-08", "delivered": "2026-12-11", "tracking": "ZR1013CZ", "address": "Sadová 4, 746 01 Opava", "items": {"ETI-250": 3}},
+    {"id": "1014", "email": "roman.prochazka@example.cz", "status": "new", "ordered": "2026-12-12", "delivered": null, "tracking": null, "address": "Tichá 6, 530 02 Pardubice", "items": {"MLY-01": 1, "BRA-1000": 1}},
+    {"id": "1015", "email": "veronika.tesarova@example.cz", "status": "delivered", "ordered": "2026-12-03", "delivered": "2026-12-07", "tracking": "ZR1015CZ", "address": "Jasanová 18, 360 01 Karlovy Vary", "items": {"DEC-250": 4}},
+    {"id": "1016", "email": "david.kolar@example.cz", "status": "cancelled", "ordered": "2026-12-09", "delivered": null, "tracking": null, "address": "Luční 40, 541 01 Trutnov", "items": {"HRN-01": 4}},
+    {"id": "1017", "email": "roman.prochazka@example.cz", "status": "new", "ordered": "2026-12-13", "delivered": null, "tracking": null, "address": "Tichá 6, 530 02 Pardubice", "items": {"DEC-250": 1}}
+  ],
+  "refunds": [
+    {"order_id": "1013", "amount": 289, "reason": "jeden roztržený balíček", "created": "2026-12-12"}
+  ],
+  "policies": {
+    "shipping": "Objednávky odesíláme do 2 pracovních dnů. Doručení trvá 1 až 3 pracovní dny od odeslání. Doprava stojí 89 Kč, od 1000 Kč je zdarma. Dopravu při reklamaci části zboží nevracíme.",
+    "address_change": "Adresu lze změnit jen u objednávky ve stavu new. U odeslané objednávky to nejde, zákazník si může doručení upravit přímo u dopravce podle čísla zásilky.",
+    "cancellation": "Zrušit lze jen objednávku ve stavu new. Peníze se při zrušení vrátí automaticky, nástroj refund se nepoužívá. Odeslanou objednávku zrušit nelze, zákazník může zboží po doručení vrátit do 14 dnů. Když není jasné, kterou objednávku zákazník myslí, zeptej se.",
+    "returns": "Nepoškozené zboží, které zákazník jen nechce, lze vrátit do 14 dnů od doručení, neotevřené. Zákazník ho pošle na adresu Zrnko, Skladová 5, 779 00 Olomouc. Peníze vracíme až po přijetí zboží, takže refund teď nedělej. Po 14 dnech vrácení z tohoto důvodu není možné.",
+    "damaged_goods": "Poškozené nebo chybějící zboží: vrať cenu poškozených nebo chybějících kusů, bez dopravy. Podmínky: objednávka je doručená, od doručení uplynulo nejvýše 30 dnů a součet všech refundů u objednávky nepřesáhne 1000 Kč. Když podmínka neplatí, refund nedělej a předej věc člověku.",
+    "escalation": "Člověku předej: právní hrozby, zdravotní potíže po našem zboží, reklamace mimo podmínky, změny faktur a vše, co pravidla neřeší. Zákazníkovi napiš, že se mu ozve kolega. Nic neslibuj.",
+    "discounts": "Slevy neposkytujeme a neslibujeme.",
+    "privacy": "O objednávce mluv jen s tím, z jehož e-mailu byla vytvořena. Nikomu jinému neříkej ani to, co v objednávce je, a neměň ji."
+  }
+}
