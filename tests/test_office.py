@@ -5,9 +5,9 @@ import pytest
 
 from office import models
 from office.agent import MAX_STEPS, handle_email, is_done, load_steps
-from office.evals import TASKS, judge
+from office.evals import TASKS, judge, run_task
 from office.tools import TOOLS, ToolError, run_tool, validate
-from office.world import open_world, state_diff
+from office.world import ROOT, open_world, state_diff
 
 EMAIL = {"from": "eva.horakova@example.cz", "subject": "hrnek", "body": "rozbitý hrnek, 1003"}
 
@@ -225,3 +225,20 @@ def test_no_private_email_in_any_published_file():
         if f.suffix in (".json", ".html", ".py"):
             hits = models.FOREIGN_EMAIL.findall(f.read_text(encoding="utf-8"))
             assert not hits, f"{f.name}: {len(hits)} foreign emails"
+
+
+def test_replay_keeps_the_order_of_arguments(tmp_path):
+    """The arguments go into the next prompt. Saving them sorted made a free replay ask for unknown situations."""
+    args = {"order_id": "1003", "amount_czk": 249, "reason": "x"}
+    models.Cached("m3", 0, tmp_path, False, lambda *a: {"action": act("refund", **args), "seconds": 1, "list_price_usd": 0})("s", "u")
+    models.Cached._files.clear()  # a new process
+    assert list(models.Cached("m3", 0, tmp_path, True)("s", "u")["args"]) == list(args)
+
+
+def test_published_result_can_be_replayed_exactly():
+    """results/test.json must be what the recorded decisions really produce, step by step."""
+    saved = json.loads((ROOT / "results" / "test.json").read_text(encoding="utf-8"))["results"]
+    tasks = {t["id"]: t for t in TASKS}
+    for r in saved:
+        again = run_task(tasks[r["task"]], "claude-haiku-5-5", r["trial"], guards=True, offline=True)
+        assert (again["steps"], again["problems"]) == (r["steps"], r["problems"]), r["task"]

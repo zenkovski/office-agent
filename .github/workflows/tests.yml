@@ -11,4 +11,4 @@ jobs:
       - run: pip install pytest
       - run: python -m pytest -q
       - name: Replay the exam from recorded decisions (no AI calls, fails when the score drops or a rule is broken)
-        run: python -m office.evals --split test --trials 3 --offline --min-pass __GATE__
+        run: python -m office.evals --split test --trials 3 --offline --min-pass 22

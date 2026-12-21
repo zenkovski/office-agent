@@ -84,7 +84,8 @@ class Cached:
                 self.store[key] = entry
                 tmp = self.path.with_suffix(".tmp")
                 self.path.parent.mkdir(parents=True, exist_ok=True)
-                tmp.write_text(json.dumps(self.store, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+                # never sort the keys: the order of a tool's arguments is part of the next prompt, so it is part of the hash
+                tmp.write_text(json.dumps(self.store, ensure_ascii=False, indent=0), encoding="utf-8")
                 tmp.replace(self.path)
         self.used.append(entry)
         return entry["action"]
