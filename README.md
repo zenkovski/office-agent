@@ -84,10 +84,10 @@ and the replay fails, because that situation was never recorded. CI runs it on e
 
 ## Limits
 
-- 24 tasks is a small exam and I wrote both the emails and the checks. Read the interval, not only the score.
+- 24 tasks is a small exam, and the emails and the checks come from the same author as the agent. Read the interval, not only the score.
 - Reply checks are keyword patterns. They catch missing facts, not a clumsy tone.
 - The "customers" write one email. There is no longer conversation.
 - Replies and refunds end in a database table. Real sending would need a worker that empties that table.
-- Built with AI (Claude Code). I chose the design, the rules and what counts as a pass.
+- Built with AI: Claude Code wrote most of it, including the exam emails and the checks.
 
 [MIT](LICENSE)
