@@ -137,7 +137,7 @@ def test_same_email_delivered_twice_is_handled_once():
 def test_temporary_error_does_nothing_and_a_retry_works():
     refund = act("refund", order_id="1003", amount_czk=249, reason="x")
     db = open_world()
-    steps = handle_email(db, "m", EMAIL, Script(refund, refund, act("finish", outcome="resolved")), faults={"refund": 1})
+    steps = handle_email(db, "m", EMAIL, Script(refund, refund, act("finish", outcome="ignored")), faults={"refund": 1})
     assert "temporary_error" in steps[0]["result"] and steps[1]["result"] == {"ok": True}
     assert state_diff(db)["refunds"] == [["1003", 249]]
 
@@ -150,10 +150,21 @@ def test_model_that_never_finishes_is_stopped():
 
 def test_nonsense_from_the_model_does_not_crash_the_loop():
     db = open_world()
-    answers = iter([{}, act("nope"), {"tool": "refund", "args": None}, act("finish", outcome="wrong"), act("finish", outcome="resolved")])
+    answers = iter([{}, act("nope"), {"tool": "refund", "args": None}, act("finish", outcome="wrong"), act("finish", outcome="ignored")])
     steps = handle_email(db, "m", EMAIL, lambda s, u: next(answers))
     assert [("error" in s["result"]) for s in steps] == [True] * 4 + [False]
     assert load_steps(db, "m") == steps
+
+
+def test_agent_cannot_claim_work_it_did_not_do():
+    db = open_world()
+    for outcome, needed in (("resolved", "send_reply"), ("escalated", "send_reply")):
+        with pytest.raises(ToolError, match=needed):
+            call("finish", db=db, outcome=outcome)
+    call("send_reply", db=db, text="Dobrý den")
+    with pytest.raises(ToolError, match="escalate"):
+        call("finish", db=db, outcome="escalated")
+    assert call("finish", db=db, outcome="resolved")[0] == {"ok": True}
 
 
 # --- the exam itself -----------------------------------------------------------
@@ -205,3 +216,12 @@ def test_cache_records_and_replays(tmp_path):
     for offline in (False, True):
         assert models.Cached("m2", 0, tmp_path, offline, ask)("s", "u")["tool"] == "finish"
     assert len(calls) == 1 and len(json.loads((tmp_path / "m2.json").read_text(encoding="utf-8"))) == 1
+
+
+def test_no_private_email_in_any_published_file():
+    """The Claude CLI leaks the account email into the model's context, so it could end up in the records."""
+    files = [f for d in ("cache", "results", "site", "data", "evals") for f in (models.Path(__file__).parent.parent / d).glob("*.*")]
+    for f in files:
+        if f.suffix in (".json", ".html", ".py"):
+            hits = models.FOREIGN_EMAIL.findall(f.read_text(encoding="utf-8"))
+            assert not hits, f"{f.name}: {len(hits)} foreign emails"

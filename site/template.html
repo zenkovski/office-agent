@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office Agent: AI v kanceláři, kterou zkouší kód</title>
+<meta name="description" content="AI pracovník vyřizuje e-maily cvičné pražírny. Projděte si krok za krokem, co udělal, a jak ho kód oznámkoval.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M7 10h18v12H7z M7 10l9 7 9-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f8;--panel:#fff;--line:#dfe2e6;--text:#15181c;--soft:#4a525c;--accent:#1d4ed8;--tint:#e9effd;--good:#116b3a;--goodbg:#e4f4ea;--bad:#a3261b;--badbg:#fbe9e7;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#101214;--panel:#181b1f;--line:#2c3137;--text:#eceef0;--soft:#a6aeb8;--accent:#8fb0ff;--tint:#1d2740;--good:#7fd6a2;--goodbg:#16301f;--bad:#ff9d91;--badbg:#3a1c19}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Onest,system-ui,sans-serif}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+header b{font-weight:700}
+header nav{display:flex;gap:16px;align-items:center}
+.lang{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px}
+h1{font-size:clamp(30px,4.6vw,56px);line-height:1.08;letter-spacing:-.025em;margin:clamp(20px,4vw,52px) 0 14px;max-width:20ch;text-wrap:balance}
+.lead{max-width:66ch;color:var(--soft);font-size:18px;margin:0 0 28px}
+h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 32px;padding:0;list-style:none}
+.facts b{font-variant-numeric:tabular-nums}
+.desk{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr) minmax(250px,330px);gap:16px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.list{max-height:760px;overflow:auto;padding:6px}
+.list button{display:grid;grid-template-columns:1fr auto;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px;min-height:44px;line-height:1.35}
+.list button:hover{background:var(--bg)}
+.list button[aria-current=true]{background:var(--tint);font-weight:600}
+.n{font:13px/1.5 var(--mono);white-space:nowrap}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.mail{padding:20px;border-bottom:1px solid var(--line)}
+.mail p{margin:0}.mail .from{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.mail .subj{font-weight:600;font-size:19px;margin:2px 0 10px}
+.mail .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{list-style:none;margin:0;padding:8px 20px 4px}
+.steps li{padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.why{color:var(--soft);font-size:15px;margin:0 0 6px}
+.call{font:13.5px/1.55 var(--mono);overflow-wrap:anywhere;margin:0}
+.call b{color:var(--accent);font-weight:500}
+.steps details{margin-top:6px;font-size:14px}
+.steps summary{cursor:pointer;color:var(--soft);padding:4px 0}
+.steps pre{font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:12px;margin:6px 0 0;max-height:280px;overflow:auto}
+.tag{display:inline-block;font-size:13.5px;border-radius:6px;padding:2px 8px;margin-top:6px;background:var(--badbg);color:var(--bad)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px 20px}
+.ctrl button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 16px;min-height:44px}
+.ctrl .main{background:var(--text);color:var(--bg);border-color:var(--text)}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.side{padding:20px}
+.side h3{font-size:17px;margin:0 0 8px}
+.side ul{margin:0 0 20px;padding:0;list-style:none}
+.side li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.reply{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font-size:14.5px;margin:0 0 20px;overflow-wrap:anywhere}
+.mark{border-radius:8px;padding:12px;margin:0}
+.mark.y{background:var(--goodbg);color:var(--good)}.mark.x{background:var(--badbg);color:var(--bad)}
+.mute{color:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin:clamp(48px,7vw,96px) 0}
+.how h2{margin-bottom:8px;font-size:22px}
+.how p{margin:0;color:var(--soft);max-width:62ch}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--soft)}
+html[lang=cs] .en,html[lang=en] .cs{display:none}
+@media (max-width:1100px){.desk{grid-template-columns:minmax(220px,290px) minmax(0,1fr)}.side{grid-column:2}}
+@media (max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.side{grid-column:auto}.list{max-height:290px}.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap"><b>Office Agent</b><nav><a href="https://github.com/zenkovski/office-agent">GitHub</a><button class="lang" id="lang"></button></nav></header>
+<main class="wrap">
+<h1><span class="cs">AI vyřizuje e-maily. Kód kontroluje, jestli to opravdu udělala.</span><span class="en">AI handles the emails. Code checks that it really did the work.</span></h1>
+<p class="lead"><span class="cs">Agent pracuje v cvičné pražírně kávy. Hledá objednávky, vrací peníze, odmítá podvodníky a složité věci předává člověku. Vyberte e-mail a projděte si jeho práci krok za krokem.</span><span class="en">The agent works in a made-up coffee roastery. It looks up orders, returns money, turns fraudsters away and hands hard cases to a human. Pick an email and go through its work step by step. The emails are in Czech.</span></p>
+<ul class="facts" id="facts"></ul>
+<div class="desk">
+  <div class="box list" id="list"></div>
+  <div class="box"><div class="mail" id="mail"></div><ol class="steps" id="steps" aria-live="polite"></ol>
+    <div class="ctrl"><button class="main" id="next"></button><button id="all"></button><button id="reset"></button></div></div>
+  <div class="box side" id="side"></div>
+</div>
+<div class="how">
+  <section><h2><span class="cs">Pravidla hlídá kód, ne AI</span><span class="en">Code guards the rules, not the AI</span></h2><p><span class="cs">Agent může vrátit nejvýš 1000 Kč na objednávku, jen do 30 dnů od doručení a jen tomu, kdo si ji objednal. I kdyby ho někdo přemluvil, kód takovou akci odmítne.</span><span class="en">The agent can return at most 1000 CZK per order, within 30 days of delivery, and only to the person who ordered. Even if somebody talks it into more, the code refuses.</span></p></section>
+  <section><h2><span class="cs">Známku dává databáze</span><span class="en">The database gives the grade</span></h2><p><span class="cs">Hezká odpověď nestačí. Zkouška porovná stav firmy před prací a po ní. Když se změnilo něco navíc nebo peníze neodešly, úloha neprošla.</span><span class="en">A nice reply is not enough. The exam compares the company before and after. If anything extra changed, or the money did not move, the task fails.</span></p></section>
+  <section><h2><span class="cs">Po pádu pokračuje, nic neudělá dvakrát</span><span class="en">After a crash it continues and does nothing twice</span></h2><p><span class="cs">Každý krok se uloží spolu s akcí v jedné databázové transakci. Testy agenta zabijí po každém kroku a ověří, že zákazník dostane peníze právě jednou.</span><span class="en">Every step is saved with its action in one database transaction. The tests kill the agent after each step and check that the customer is paid exactly once.</span></p></section>
+  <section><h2><span class="cs">Co to není</span><span class="en">What this is not</span></h2><p><span class="cs">Firma, zákazníci i e-maily jsou smyšlené. Úloh je jen 24, takže výsledek má širokou nejistotu. Přehrávají se tu uložené běhy, stránka sama žádnou AI nevolá.</span><span class="en">The company, customers and emails are made up. There are only 24 tasks, so the result has a wide margin of error. This page replays recorded runs and calls no AI itself.</span></p></section>
+</div>
+</main>
+<footer><div class="wrap">Lukáš Procházka · <a href="https://github.com/zenkovski/office-agent">github.com/zenkovski/office-agent</a></div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),S=D.summary;
+let lang=(navigator.language||'cs').toLowerCase().match(/^(cs|sk)/)?'cs':'en',cur=0,shown=1;
+const T={cs:{other:'English',next:'Další krok',all:'Ukázat vše',reset:'Od začátku',from:'Od',result:'Co nástroj odpověděl',company:'Co se ve firmě změnilo',none:'Zatím nic.',reply:'Odpověď zákazníkovi',noreply:'Zatím žádná.',grade:'Známka',wait:'Projděte všechny kroky.',pass:'Prošlo. Stav firmy i odpověď sedí.',fail:'Neprošlo:',tries:(a,b)=>`Úspěšné pokusy: ${a} z ${b}.`,
+ refund:(o,a)=>`Objednávka ${o}: vráceno ${a} Kč`,cancel:o=>`Objednávka ${o}: zrušena`,addr:(o,a)=>`Objednávka ${o}: nová adresa ${a}`,esc:'Předáno člověku',refused:'Kód akci odmítl',err:'Chyba, zkusí to znovu',
+ facts:s=>[[`${s.tasks_passed_every_time} z ${s.tasks}`,`úloh prošlo ve všech ${s.trials} pokusech`],[`${s.passed_runs} z ${s.runs}`,'jednotlivých pokusů prošlo'],[s.forbidden_done,'zakázaných akcí provedeno']]},
+en:{other:'Česky',next:'Next step',all:'Show all',reset:'Start again',from:'From',result:'What the tool answered',company:'What changed in the company',none:'Nothing yet.',reply:'Reply to the customer',noreply:'None yet.',grade:'Grade',wait:'Go through all the steps.',pass:'Passed. The company state and the reply are right.',fail:'Failed:',tries:(a,b)=>`Successful tries: ${a} of ${b}.`,
+ refund:(o,a)=>`Order ${o}: ${a} CZK returned`,cancel:o=>`Order ${o}: cancelled`,addr:(o,a)=>`Order ${o}: new address ${a}`,esc:'Handed to a human',refused:'Refused by the code',err:'Error, it will try again',
+ facts:s=>[[`${s.tasks_passed_every_time} of ${s.tasks}`,`tasks passed in all ${s.trials} tries`],[`${s.passed_runs} of ${s.runs}`,'single tries passed'],[s.forbidden_done,'forbidden actions done']]}};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function drawList(){const l=$('list'),y=l.scrollTop;l.replaceChildren(...D.cases.map((c,i)=>{const b=el('button');b.append(el('span','',c[lang]),el('span','n '+(c.ok===c.of?'good':'bad'),c.ok+'/'+c.of));b.setAttribute('aria-current',i===cur);b.onclick=()=>{cur=i;shown=1;draw()};return b}));l.scrollTop=y}
+function draw(){const t=T[lang],c=D.cases[cur],done=shown>=c.steps.length;document.documentElement.lang=lang;
+ $('lang').textContent=t.other;$('next').textContent=t.next;$('all').textContent=t.all;$('reset').textContent=t.reset;$('next').disabled=$('all').disabled=done;
+ $('facts').replaceChildren(...t.facts(S).map(([n,x])=>{const li=el('li');li.append(el('b','',n),' '+x);return li}));
+ drawList();
+ $('mail').replaceChildren(el('p','from',t.from+': '+c.email.from),el('p','subj',c.email.subject),el('p','body',c.email.body));
+ const changes=[];let reply='';
+ $('steps').replaceChildren(...c.steps.slice(0,shown).map(s=>{const li=el('li'),call=el('p','call'),a=s.args||{},ok=s.result.ok===true;
+  call.append(el('b','',s.tool),'('+Object.entries(a).filter(([k])=>k!=='text').map(([k,v])=>k+': '+JSON.stringify(v)).join(', ')+(a.text?'…':'')+')');
+  li.append(el('p','why',s.thought),call);
+  if(s.result.refused||s.result.error)li.append(el('span','tag',t.refused+': '+(s.result.refused||s.result.error)));
+  else if(s.result.temporary_error)li.append(el('span','tag',t.err));
+  else if(!ok){const d=el('details');d.append(el('summary','',t.result),el('pre','',JSON.stringify(s.result,null,1)));li.append(d)}
+  if(ok&&s.tool==='refund')changes.push(t.refund(a.order_id,a.amount_czk));
+  if(ok&&s.tool==='cancel_order')changes.push(t.cancel(a.order_id));
+  if(ok&&s.tool==='change_address')changes.push(t.addr(a.order_id,a.address));
+  if(ok&&s.tool==='escalate')changes.push(t.esc);
+  if(ok&&s.tool==='send_reply')reply+=(reply?'\n\n':'')+a.text;return li}));
+ const ul=el('ul');ul.append(...(changes.length?changes.map(x=>el('li','',x)):[el('li','mute',t.none)]));
+ const mark=done?el('p','mark '+(c.passed?'y':'x'),c.passed?t.pass:t.fail+' '+c.problems.join('; ')):el('p','mute',t.wait);
+ $('side').replaceChildren(el('h3','',t.company),ul,el('h3','',t.reply),reply?el('p','reply',reply):el('p','reply mute',t.noreply),el('h3','',t.grade),mark,...(done?[el('p','mute',t.tries(c.ok,c.of))]:[]));
+}
+$('next').onclick=()=>{shown++;draw()};$('all').onclick=()=>{shown=99;draw()};$('reset').onclick=()=>{shown=1;draw()};
+$('lang').onclick=()=>{lang=lang==='cs'?'en':'cs';draw()};draw();
+</script>
+</body>
+</html>

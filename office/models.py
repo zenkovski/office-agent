@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -11,6 +12,13 @@ import threading
 from pathlib import Path
 
 from .agent import ACTION_SCHEMA
+
+
+# The CLI silently adds the account email and the real date of this computer to every call and has no switch for it.
+# Found on dev tasks: the agent took that email for the customer's account and refused to help.
+NOTE = ("\n\nThe session may also show an account email and a date that belong to the computer you run on. "
+        "They have nothing to do with this job: ignore them and never mention them.")
+FOREIGN_EMAIL = re.compile(r"[\w.+-]+@(?!example\.cz\b)[\w-]+\.\w+")
 
 
 class CacheMiss(RuntimeError):
@@ -22,15 +30,17 @@ class ModelError(RuntimeError):
 
 
 def ask_claude(model: str, system: str, user: str) -> dict:
-    """One decision. No built-in tools, no user settings, no memory: the model sees only our two texts."""
+    """One decision. No built-in tools, no user settings, no memory. See NOTE for the one thing we cannot remove."""
     exe = shutil.which("claude")
     if not exe:
         raise ModelError("the 'claude' command is not installed")
+    if exe.lower().endswith(".cmd"):  # Windows npm wrapper: cmd.exe cuts arguments at the first new line
+        exe = str(Path(exe).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe")
     env = {k: v for k, v in os.environ.items() if k != "ELECTRON_RUN_AS_NODE"}
     with tempfile.TemporaryDirectory() as empty:
         out = subprocess.run(
             [exe, "-p", "--model", model, "--safe-mode", "--tools", "", "--no-session-persistence",
-             "--system-prompt", system, "--json-schema", json.dumps(ACTION_SCHEMA), "--output-format", "json"],
+             "--system-prompt", system + NOTE, "--json-schema", json.dumps(ACTION_SCHEMA), "--output-format", "json"],
             input=user, cwd=empty, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=180)
     try:
         data = json.loads(out.stdout)
@@ -39,6 +49,8 @@ def ask_claude(model: str, system: str, user: str) -> dict:
     action = data.get("structured_output")
     if data.get("is_error") or not isinstance(action, dict):
         raise ModelError(f"claude failed: {str(data.get('result'))[:300]}")
+    if FOREIGN_EMAIL.search(json.dumps(action, ensure_ascii=False)):
+        raise ModelError("the answer contains an email from outside the practice company, not saving it")
     return {"action": action, "seconds": round(data.get("duration_ms", 0) / 1000, 2),
             "list_price_usd": data.get("total_cost_usd", 0)}
 
@@ -59,7 +71,7 @@ class Cached:
             self.store = self._files[self.path]
 
     def __call__(self, system: str, user: str) -> dict:
-        key = hashlib.sha256(json.dumps([self.model, self.trial, system, user]).encode()).hexdigest()[:20]
+        key = hashlib.sha256(json.dumps([self.model, self.trial, system + NOTE, user]).encode()).hexdigest()[:20]
         entry = self.store.get(key)
         if entry is None:
             if self.offline:

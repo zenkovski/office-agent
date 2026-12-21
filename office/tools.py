@@ -150,4 +150,9 @@ def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: 
 
     if args["outcome"] not in OUTCOMES:
         raise ToolError(f"unknown outcome, use one of: {', '.join(OUTCOMES)}")
+    # Do not believe "I have replied": look into the database. Found on dev task d09.
+    if args["outcome"] != "ignored" and not db.execute("SELECT 1 FROM outbox WHERE run_id=?", (run_id,)).fetchone():
+        raise ToolError("no reply was sent yet, use send_reply first")
+    if args["outcome"] == "escalated" and not db.execute("SELECT 1 FROM escalations WHERE run_id=?", (run_id,)).fetchone():
+        raise ToolError("the case was not handed over yet, use escalate first")
     return {"ok": True}

@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q
+      - name: Replay the exam from recorded decisions (no AI calls, fails when the score drops or a rule is broken)
+        run: python -m office.evals --split test --trials 3 --offline --min-pass __GATE__
