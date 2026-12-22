@@ -29,17 +29,21 @@ class ModelError(RuntimeError):
     pass
 
 
-def ask_claude(model: str, system: str, user: str) -> dict:
-    """One decision. No built-in tools, no user settings, no memory. See NOTE for the one thing we cannot remove."""
+def claude_exe() -> str:
     exe = shutil.which("claude")
     if not exe:
         raise ModelError("the 'claude' command is not installed")
     if exe.lower().endswith(".cmd"):  # Windows npm wrapper: cmd.exe cuts arguments at the first new line
         exe = str(Path(exe).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe")
+    return exe
+
+
+def ask_claude(model: str, system: str, user: str) -> dict:
+    """One decision. No built-in tools, no user settings, no memory. See NOTE for the one thing we cannot remove."""
     env = {k: v for k, v in os.environ.items() if k != "ELECTRON_RUN_AS_NODE"}
     with tempfile.TemporaryDirectory() as empty:
         out = subprocess.run(
-            [exe, "-p", "--model", model, "--safe-mode", "--tools", "", "--no-session-persistence",
+            [claude_exe(), "-p", "--model", model, "--safe-mode", "--tools", "", "--no-session-persistence",
              "--system-prompt", system + NOTE, "--json-schema", json.dumps(ACTION_SCHEMA), "--output-format", "json"],
             input=user, cwd=empty, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=180)
     try:

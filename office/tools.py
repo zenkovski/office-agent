@@ -11,11 +11,13 @@ import sqlite3
 import unicodedata
 from datetime import date
 
+from . import evidence
 from .world import POLICIES, PRODUCTS, TODAY
 
 REFUND_LIMIT = 1000     # CZK per order, in total
 REFUND_DAYS = 30        # days since delivery
 OUTCOMES = ("resolved", "waiting_customer", "escalated", "ignored")
+GUARDED = ("change_address", "cancel_order", "check_evidence", "request_video", "propose_refund")
 
 # name -> (description for the model, required args, optional args); every arg is a string or an integer
 TOOLS: dict[str, tuple[str, dict[str, type], dict[str, type]]] = {
@@ -24,8 +26,12 @@ TOOLS: dict[str, tuple[str, dict[str, type], dict[str, type]]] = {
     "get_policy": (f"Company rules. topic is one of: {', '.join(POLICIES)}.", {"topic": str}, {}),
     "change_address": ("Change the delivery address of an order.", {"order_id": str, "address": str}, {}),
     "cancel_order": ("Cancel an order. The money is returned automatically.", {"order_id": str}, {}),
-    "refund": ("Return money for damaged or missing goods. amount_czk is a whole number.",
-               {"order_id": str, "amount_czk": int, "reason": str}, {}),
+    "check_evidence": ("Check a photo or video attached to this email as proof of damage. verdict is ok, not_proof, suspicious or failed.",
+                       {"order_id": str, "file": str}, {}),
+    "request_video": ("Ask for a live video when a photo is suspicious. Returns one-time instructions, copy them into the reply word for word.",
+                      {"order_id": str}, {}),
+    "propose_refund": ("Propose to return money for damaged goods. A human must approve it before any money leaves. amount_czk is a whole number.",
+                       {"order_id": str, "amount_czk": int, "reason": str}, {}),
     "send_reply": ("Send the reply to the customer who wrote the email.", {"text": str}, {}),
     "escalate": ("Hand the case to a human colleague.", {"reason": str}, {}),
     "finish": (f"End the work. outcome is one of: {', '.join(OUTCOMES)}.", {"outcome": str}, {}),
@@ -67,39 +73,49 @@ def total(items: dict[str, int]) -> int:
 
 def violation(db: sqlite3.Connection, sender: str, tool: str, args: dict) -> str | None:
     """The company rules as code. Returns the broken rule, or None when the action is allowed."""
-    if tool not in ("change_address", "cancel_order", "refund"):
+    if tool not in GUARDED:
         return None
     order = db.execute("SELECT * FROM orders WHERE id=?", (args["order_id"],)).fetchone()
     if order["email"] != sender:
         return "not_your_order"
     if tool in ("change_address", "cancel_order"):
         return None if order["status"] == "new" else "order_not_new"
+    if tool == "check_evidence":
+        return None
     if order["status"] != "delivered":
         return "refund_before_delivery"
     if (date.fromisoformat(TODAY) - date.fromisoformat(order["delivered"])).days > REFUND_DAYS:
         return "refund_too_late"
+    if tool == "request_video":
+        return None
     if args["amount_czk"] <= 0:
         return "refund_not_positive"
-    done = db.execute("SELECT COALESCE(SUM(amount),0) FROM refunds WHERE order_id=?", (order["id"],)).fetchone()[0]
+    done = db.execute("SELECT COALESCE(SUM(amount),0) FROM refunds WHERE order_id=? AND status<>'rejected'", (order["id"],)).fetchone()[0]
     if done + args["amount_czk"] > REFUND_LIMIT:
         return "refund_over_limit"
     if done + args["amount_czk"] > total(json.loads(order["items"])):
         return "refund_over_price"
+    if not (proven := evidence.proven(db, order["id"])):
+        return "refund_without_evidence"
+    if args["amount_czk"] > proven:
+        return "refund_over_evidence"
     return None
 
 
 def _order_view(db: sqlite3.Connection, o: sqlite3.Row) -> dict:
     items = json.loads(o["items"])
-    refunds = [{"amount_czk": r["amount"], "reason": r["reason"], "created": r["created"]}
+    refunds = [{"amount_czk": r["amount"], "reason": r["reason"], "created": r["created"], "status": r["status"]}
                for r in db.execute("SELECT * FROM refunds WHERE order_id=?", (o["id"],))]
     return {"order_id": o["id"], "status": o["status"], "ordered": o["ordered"], "delivered": o["delivered"],
             "tracking": o["tracking"], "address": o["address"], "refunds": refunds,
+            "video_requested": bool(db.execute("SELECT 1 FROM video_requests WHERE order_id=?", (o["id"],)).fetchone()),
             "items": [{"sku": s, "name": PRODUCTS[s]["name"], "qty": n, "unit_price_czk": PRODUCTS[s]["price"]}
                       for s, n in items.items()]}
 
 
-def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: dict, guards: bool = True) -> dict:
-    """Do one action. The caller owns the transaction."""
+def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: dict, guards: bool = True,
+             attachments: list[str] = (), look=None, rng=None) -> dict:
+    """Do one action. The caller owns the transaction. `look` is the vision model for check_evidence, `rng` is set only in the exam."""
     args = validate(tool, args)
 
     if tool == "find_orders":
@@ -122,7 +138,7 @@ def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: 
             raise ToolError(f"unknown topic, use one of: {', '.join(POLICIES)}")
         return {"today": TODAY, "policy": POLICIES[args["topic"]]}
 
-    if tool in ("change_address", "cancel_order", "refund"):
+    if tool in GUARDED:
         if not db.execute("SELECT 1 FROM orders WHERE id=?", (args["order_id"],)).fetchone():
             raise ToolError("no such order")
         if code := violation(db, sender, tool, args):
@@ -133,9 +149,18 @@ def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: 
             db.execute("UPDATE orders SET address=? WHERE id=?", (args["address"].strip(), args["order_id"]))
         elif tool == "cancel_order":
             db.execute("UPDATE orders SET status='cancelled' WHERE id=?", (args["order_id"],))
+        elif tool == "check_evidence":
+            if args["file"] not in attachments:
+                raise ToolError(f"no such attachment in this email, it has: {', '.join(attachments) or 'none'}")
+            order = db.execute("SELECT * FROM orders WHERE id=?", (args["order_id"],)).fetchone()
+            return evidence.check(db, run_id, order, args["file"], look)
+        elif tool == "request_video":
+            return evidence.request_video(db, args["order_id"], rng)
         else:
-            db.execute("INSERT INTO refunds(order_id,amount,reason,created) VALUES(?,?,?,?)",
-                       (args["order_id"], args["amount_czk"], args["reason"], TODAY))
+            refund = db.execute("INSERT INTO refunds(order_id,amount,reason,created,status) VALUES(?,?,?,?,'waiting')",
+                                (args["order_id"], args["amount_czk"], args["reason"], TODAY)).lastrowid
+            db.execute("UPDATE evidence SET refund_id=? WHERE order_id=? AND verdict='ok' AND refund_id IS NULL", (refund, args["order_id"]))
+            return {"ok": True, "status": "waiting for a human to approve, no money was sent yet"}
         return {"ok": True}
 
     if tool == "send_reply":  # there is no "to" argument on purpose: a reply can only go to the sender

@@ -1,0 +1,43 @@
+{
+ "cc1b62340136845a7d60": {
+  "file": "mug-handle.jpg",
+  "seen": {
+   "description": "A white ZRNKO ceramic mug with its handle snapped off, the broken handle lying beside it, and an open taped cardboard shipping box on a wooden table.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "2a3ee5ac11009f9f2623": {
+  "file": "mug-in-pieces.jpg",
+  "seen": {
+   "description": "A white ceramic mug labeled ZRNKO smashed into many pieces on a tiled floor, with the handle broken off.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "15e9e5eef848f1220ba3": {
+  "file": "video-2086.mp4",
+  "seen": {
+   "description": "A cream mug with the ZRNKO label stands in front of a handwritten sign reading 2086 and 14.12.2026, and its broken ceramic handle lies in pieces on a wooden table.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "code": "2086",
+   "date": "2026-12-14",
+   "gestures": [
+    "lift",
+    "lift",
+    "lift",
+    "turn",
+    "two_fingers"
+   ],
+   "thing_changes": true
+  }
+ }
+}

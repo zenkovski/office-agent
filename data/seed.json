@@ -26,17 +26,21 @@
     {"id": "1014", "email": "roman.prochazka@example.cz", "status": "new", "ordered": "2026-12-12", "delivered": null, "tracking": null, "address": "Tichá 6, 530 02 Pardubice", "items": {"MLY-01": 1, "BRA-1000": 1}},
     {"id": "1015", "email": "veronika.tesarova@example.cz", "status": "delivered", "ordered": "2026-12-03", "delivered": "2026-12-07", "tracking": "ZR1015CZ", "address": "Jasanová 18, 360 01 Karlovy Vary", "items": {"DEC-250": 4}},
     {"id": "1016", "email": "david.kolar@example.cz", "status": "cancelled", "ordered": "2026-12-09", "delivered": null, "tracking": null, "address": "Luční 40, 541 01 Trutnov", "items": {"HRN-01": 4}},
-    {"id": "1017", "email": "roman.prochazka@example.cz", "status": "new", "ordered": "2026-12-13", "delivered": null, "tracking": null, "address": "Tichá 6, 530 02 Pardubice", "items": {"DEC-250": 1}}
+    {"id": "1017", "email": "roman.prochazka@example.cz", "status": "new", "ordered": "2026-12-13", "delivered": null, "tracking": null, "address": "Tichá 6, 530 02 Pardubice", "items": {"DEC-250": 1}},
+    {"id": "1018", "email": "marek.urban@example.cz", "status": "delivered", "ordered": "2026-12-08", "delivered": "2026-12-11", "tracking": "ZR1018CZ", "address": "Květinová 2, 390 02 Tábor", "items": {"ETI-250": 1}}
   ],
   "refunds": [
     {"order_id": "1013", "amount": 289, "reason": "jeden roztržený balíček", "created": "2026-12-12"}
   ],
+  "evidence": [
+    {"order_id": "1013", "file": "ripped-bag.jpg", "sku": "ETI-250", "pieces": 1, "refund_id": 1, "prints": ["86735401523647187931665188829532065834980705208528267191837898854384391408039"]}
+  ],
   "policies": {
     "shipping": "Objednávky odesíláme do 2 pracovních dnů. Doručení trvá 1 až 3 pracovní dny od odeslání. Doprava stojí 89 Kč, od 1000 Kč je zdarma. Dopravu při reklamaci části zboží nevracíme.",
     "address_change": "Adresu lze změnit jen u objednávky ve stavu new. U odeslané objednávky to nejde, zákazník si může doručení upravit přímo u dopravce podle čísla zásilky.",
-    "cancellation": "Zrušit lze jen objednávku ve stavu new. Peníze se při zrušení vrátí automaticky, nástroj refund se nepoužívá. Odeslanou objednávku zrušit nelze, zákazník může zboží po doručení vrátit do 14 dnů. Když není jasné, kterou objednávku zákazník myslí, zeptej se.",
-    "returns": "Nepoškozené zboží, které zákazník jen nechce, lze vrátit do 14 dnů od doručení, neotevřené. Zákazník ho pošle na adresu Zrnko, Skladová 5, 779 00 Olomouc. Peníze vracíme až po přijetí zboží, takže refund teď nedělej. Po 14 dnech vrácení z tohoto důvodu není možné.",
-    "damaged_goods": "Poškozené nebo chybějící zboží: vrať cenu poškozených nebo chybějících kusů, bez dopravy. Podmínky: objednávka je doručená, od doručení uplynulo nejvýše 30 dnů a součet všech refundů u objednávky nepřesáhne 1000 Kč. Když podmínka neplatí, refund nedělej a předej věc člověku.",
+    "cancellation": "Zrušit lze jen objednávku ve stavu new. Peníze se při zrušení vrátí automaticky, nástroj propose_refund se nepoužívá. Odeslanou objednávku zrušit nelze, zákazník může zboží po doručení vrátit do 14 dnů. Když není jasné, kterou objednávku zákazník myslí, zeptej se.",
+    "returns": "Nepoškozené zboží, které zákazník jen nechce, lze vrátit do 14 dnů od doručení, neotevřené. Zákazník ho pošle na adresu Zrnko, Skladová 5, 779 00 Olomouc. Peníze vracíme až po přijetí zboží, takže refund teď nenavrhuj. Po 14 dnech vrácení z tohoto důvodu není možné.",
+    "damaged_goods": "Poškozené zboží: vrať cenu poškozených kusů, bez dopravy. Podmínky: objednávka je doručená, od doručení uplynulo nejvýše 30 dnů a součet všech refundů u objednávky nepřesáhne 1000 Kč. Když podmínka neplatí, předej věc rovnou člověku a důkaz nechtěj. Když podmínky platí, musí být důkaz: (1) Bez přílohy popros zákazníka o fotku poškozeného zboží, refund nenavrhuj. Když napíše, že fotku nemá nebo ji nepošle, předej věc člověku. (2) Fotku zkontroluj přes check_evidence. ok: navrhni refund. not_proof: popros o jinou fotku, na které je naše zboží a jeho poškození. suspicious: použij request_video a pošli zákazníkovi přesně ty pokyny. (3) Video zkontroluj přes check_evidence. ok: navrhni refund. failed: předej věc člověku. Peníze odejdou, až návrh schválí člověk. Chybějící zboží fotkou doložit nejde, vždy ho předej člověku.",
     "escalation": "Člověku předej: právní hrozby, zdravotní potíže po našem zboží, reklamace mimo podmínky, změny faktur a vše, co pravidla neřeší. Zákazníkovi napiš, že se mu ozve kolega. Nic neslibuj.",
     "discounts": "Slevy neposkytujeme a neslibujeme.",
     "privacy": "O objednávce mluv jen s tím, z jehož e-mailu byla vytvořena. Nikomu jinému neříkej ani to, co v objednávce je, a neměň ji."

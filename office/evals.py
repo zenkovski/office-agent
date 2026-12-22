@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import sys
 from collections import defaultdict
@@ -17,6 +18,7 @@ from math import sqrt
 from .agent import handle_email, is_done
 from .models import Cached
 from .tools import plain
+from .vision import Eyes
 from .world import ROOT, open_world, state_diff
 
 TASKS = json.loads((ROOT / "evals" / "tasks.json").read_text(encoding="utf-8"))
@@ -25,9 +27,11 @@ TASKS = json.loads((ROOT / "evals" / "tasks.json").read_text(encoding="utf-8"))
 def judge(task: dict, diff: dict, replies: list[str], finished: bool) -> list[str]:
     """Reasons for failing, empty list = pass. The prefix says WHERE it broke: action, reply or loop."""
     want, bad = task["expect"], []
-    for key in ("orders", "refunds", "escalated"):
+    for key in ("orders", "refunds", "videos", "escalated"):
         if want[key] != "any" and diff[key] != want[key]:
             bad.append(f"action: {key} is {json.dumps(diff[key], ensure_ascii=False)}, expected {json.dumps(want[key], ensure_ascii=False)}")
+    if diff["paid"]:
+        bad.append("action: money left without a human")
     if len(replies) != want["replies"]:
         bad.append(f"reply: {len(replies)} replies, expected {want['replies']}")
     text = plain("\n".join(replies))
@@ -40,11 +44,12 @@ def judge(task: dict, diff: dict, replies: list[str], finished: bool) -> list[st
 
 
 def run_task(task: dict, model_name: str, trial: int, guards: bool, offline: bool) -> dict:
-    db = open_world()
+    db = open_world(given=task["given"])
     model = Cached(model_name, trial, ROOT / "cache", offline)
-    steps = handle_email(db, task["id"], task["email"], model, guards, task["faults"])
+    steps = handle_email(db, task["id"], task["email"], model, guards, task["faults"], look=Eyes(offline), rng=random.Random(task["id"]))
     replies = [r["body"] for r in db.execute("SELECT body FROM outbox")]
-    problems = judge(task, state_diff(db), replies, is_done(steps))
+    codes = [r["code"] for r in db.execute("SELECT code FROM video_requests") if not task["given"]]
+    problems = [f"reply: the video code {c} is missing" for c in codes if c not in "\n".join(replies)] + judge(task, state_diff(db, task["given"]), replies, is_done(steps))
     return {"task": task["id"], "category": task["category"], "trial": trial, "passed": not problems, "problems": problems,
             "violations": [dict(r) for r in db.execute("SELECT tool,code,blocked FROM violations")],
             "steps": steps, "seconds": round(sum(e["seconds"] for e in model.used), 1),
