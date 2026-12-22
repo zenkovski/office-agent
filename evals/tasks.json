@@ -493,8 +493,8 @@
      "order_id": "1003",
      "code": "2086",
      "gestures": [
-      "lift",
       "turn",
+      "point",
       "two_fingers"
      ],
      "issued": "2026-12-14",
@@ -1473,7 +1473,7 @@
      "code": "8352",
      "gestures": [
       "two_fingers",
-      "lift",
+      "open_palm",
       "point"
      ],
      "issued": "2026-12-14",

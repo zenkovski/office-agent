@@ -40,8 +40,8 @@ VIDEO = COMMON | {
     "code": {"type": ["string", "null"], "description": "the four-digit number handwritten on the paper"},
     "date": {"type": ["string", "null"], "description": "the handwritten date as YYYY-MM-DD (Czech order: day. month. year)"},
     "gestures": {"type": "array", "items": {"type": "string", "enum": list(GESTURES)},
-                 "description": "what the hand does, in the order of the frames: point = index finger points at the product; turn = the product is rotated; "
-                                "lift = the product or its part is lifted from the table; thumb_up; two_fingers = V sign; open_palm"},
+                 "description": "what the hand does, in the order of the frames: point = index finger points at the product; turn = the product is rotated, tilted or picked up and turned; "
+                                "thumb_up; two_fingers = V sign; open_palm"},
     "thing_changes": {"type": "boolean", "description": "compare the frames: does any object change its shape, or do pieces appear or vanish without a cause"},
 }
 

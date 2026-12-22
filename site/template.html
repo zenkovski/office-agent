@@ -60,6 +60,7 @@ html[lang=cs] .en,html[lang=en] .cs{display:none!important}
 .app{border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg-2));box-shadow:0 30px 90px rgba(0,0,0,.45);overflow:hidden;scroll-margin-top:76px}
 .cols{display:grid;grid-template-columns:320px minmax(0,1fr) 370px}
 .cols > section{min-width:0}
+@media (min-width:901px){.cols{min-height:940px}}
 .cols > section + section{border-left:1px solid var(--line)}
 .ttl{display:flex;align-items:center;gap:10px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font:600 16px/1.3 var(--sans)}
 .picks{display:grid;gap:4px;padding:8px}
@@ -129,7 +130,7 @@ html[lang=cs] .en,html[lang=en] .cs{display:none!important}
 .sec h2{font-family:var(--display);font-weight:760;font-size:clamp(30px,3.6vw,50px);line-height:1.02;letter-spacing:-.03em;margin:0 auto 12px;max-width:22ch;text-wrap:balance}
 .sec h2 span span{color:var(--accent)}
 .sec p.sub{color:var(--soft);font-size:16.5px;max-width:640px;margin:0 auto 30px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
 .cardx{border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);padding:20px}
 .cardx > i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;font-size:20px;color:var(--accent);background:rgb(var(--accent-rgb) / .1);border:1px solid rgb(var(--accent-rgb) / .3);margin-bottom:14px}
 .cardx h3{margin:0 0 6px;font:700 19px/1.2 var(--display);letter-spacing:-.01em}
@@ -149,6 +150,29 @@ html[lang=cs] .en,html[lang=en] .cs{display:none!important}
 .hub .it b{display:block;font-size:13.5px;font-weight:600}
 .hub .it div > span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
 .hwire{fill:none;stroke:var(--wire);stroke-width:1.2;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+
+.att{display:block;margin-top:14px;border:1px solid var(--line-2);border-radius:11px;overflow:hidden;background:var(--panel);width:100%;padding:0}
+.att img,.att video{display:block;width:100%;height:auto}
+.mail.pic{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 20px;align-items:start}
+.mail.pic .att{grid-column:2;grid-row:1/5;margin:0}
+.mail.pic.vid{grid-template-columns:minmax(0,1fr) 190px}
+.mail.pic .body{align-self:start}
+.empty{display:grid;place-items:center;align-content:center;gap:10px;min-height:300px;margin:0 18px 18px;border:1px dashed var(--line-2);border-radius:var(--r);color:var(--muted);text-align:center;padding:24px}
+.empty i{font-size:30px}
+.chk{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:4px}
+.does .chk li{display:flex;gap:8px;align-items:flex-start;padding:0;font-size:14.5px;line-height:1.5;color:var(--soft);animation:none}
+.does .chk li::before{content:none}
+.chk i{font-size:17px;margin-top:2px;color:var(--accent)}
+.chk .bad{color:var(--text)}
+.chk .bad i{color:var(--bad)}
+.boss{border:1px solid var(--accent);border-radius:var(--r);padding:16px;background:rgb(var(--accent-rgb) / .07)}
+.boss b{display:block;font-size:17px;line-height:1.35}
+.boss p{margin:4px 0 14px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.boss div{display:flex;gap:8px}
+.boss button{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line-2);background:none;font-weight:600}
+.boss .yes{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.boss.done{border-color:var(--line-2);background:none}
+.boss.done p{margin-bottom:0}
 
 @media (max-width:1180px){.cols{grid-template-columns:290px minmax(0,1fr)}.cols > section.out{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:1000px){
@@ -176,6 +200,10 @@ html[lang=cs] .en,html[lang=en] .cs{display:none!important}
   .first::-webkit-scrollbar{display:none}
   .first .case{flex:0 0 74%;scroll-snap-align:center;border-color:var(--line-2)}
   .mail{margin:14px 14px 0}
+  .mail.pic,.mail.pic.vid{display:block}
+  .mail.pic .att{margin-top:14px}
+  .mail.vid .att{max-width:220px;margin-inline:auto}
+  .empty{display:none}
   .ctrl{padding:16px 14px}
   .ctrl button{width:100%}
   .does{padding:0 14px 14px}
@@ -183,10 +211,10 @@ html[lang=cs] .en,html[lang=en] .cs{display:none!important}
 }
 @media (max-width:560px){.cards,.hub{grid-template-columns:minmax(0,1fr)}.stats{display:grid;grid-template-columns:1fr}}
 /* kit:css */
-/* Phosphor Icons (MIT), jen 20 použitých */
-@font-face{font-family:Phosphor;src:url(data:font/woff2;base64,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) format("woff2")}
+/* Phosphor Icons (MIT), jen 27 použitých */
+@font-face{font-family:Phosphor;src:url(data:font/woff2;base64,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) format("woff2")}
 .ph{font-family:Phosphor!important;font-style:normal;font-weight:400;line-height:1;speak:never;-webkit-font-smoothing:antialiased}
-.ph-arrow-clockwise::before{content:"\e036"}.ph-arrow-right::before{content:"\e06c"}.ph-book-open::before{content:"\e0e6"}.ph-brain::before{content:"\e74e"}.ph-check-circle::before{content:"\e184"}.ph-check-square-offset::before{content:"\e188"}.ph-database::before{content:"\e1de"}.ph-envelope-simple::before{content:"\e218"}.ph-function::before{content:"\ebe4"}.ph-github-logo::before{content:"\e576"}.ph-hand-coins::before{content:"\ea8c"}.ph-map-pin::before{content:"\e316"}.ph-package::before{content:"\e390"}.ph-paper-plane-tilt::before{content:"\e398"}.ph-play::before{content:"\e3d0"}.ph-prohibit::before{content:"\e3de"}.ph-seal-check::before{content:"\e606"}.ph-shield-check::before{content:"\e40c"}.ph-storefront::before{content:"\e470"}.ph-user-switch::before{content:"\e756"}
+.ph-arrow-clockwise::before{content:"\e036"}.ph-arrow-right::before{content:"\e06c"}.ph-book-open::before{content:"\e0e6"}.ph-brain::before{content:"\e74e"}.ph-camera::before{content:"\e10e"}.ph-check-circle::before{content:"\e184"}.ph-check-square-offset::before{content:"\e188"}.ph-database::before{content:"\e1de"}.ph-envelope-simple::before{content:"\e218"}.ph-eye::before{content:"\e220"}.ph-function::before{content:"\ebe4"}.ph-github-logo::before{content:"\e576"}.ph-hand-coins::before{content:"\ea8c"}.ph-list-checks::before{content:"\eadc"}.ph-magnifying-glass::before{content:"\e30c"}.ph-map-pin::before{content:"\e316"}.ph-package::before{content:"\e390"}.ph-paper-plane-tilt::before{content:"\e398"}.ph-play::before{content:"\e3d0"}.ph-prohibit::before{content:"\e3de"}.ph-seal-check::before{content:"\e606"}.ph-shield-check::before{content:"\e40c"}.ph-storefront::before{content:"\e470"}.ph-user-check::before{content:"\eafa"}.ph-user-switch::before{content:"\e756"}.ph-video-camera::before{content:"\e4da"}.ph-x-circle::before{content:"\e4f8"}
 /* Vzhledy. 14 Smaragd (výchozí), 30 Papír, 31 Tmavý papír, 1 Písek. */
 :root{
   color-scheme:dark;
@@ -349,11 +377,11 @@ html[lang=en] :is(.ft,.pal) .cs,html:not([lang=en]) :is(.ft,.pal) .en{display:no
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <h1><span class="cs">AI vyřizuje <nobr>e-maily.</nobr> <span>Kód ji hlídá.</span></span><span class="en">AI handles the emails. <span>Code watches it.</span></span></h1>
-    <p><span class="cs">Zákazníci píšou smyšlené pražírně kávy. Podívej se, jak jim AI odpoví, vrátí peníze nebo odmítne podvodníka.</span><span class="en">Customers write to a made-up coffee roastery. Watch the AI reply, return money or turn a fraudster away.</span></p>
+    <p><span class="cs">Zákazníci píšou smyšlené pražírně kávy. Podívej se, jak AI vyřídí reklamaci a pozná podvod.</span><span class="en">Customers write to a made-up coffee roastery. Watch the AI handle a claim and spot a fraud.</span></p>
     <ol class="steps3">
       <li><span class="num">1</span><span><span class="cs"><b>Vyber e-mail</b> od zákazníka</span><span class="en"><b>Pick an email</b> from a customer</span></span></li>
       <li><span class="num">2</span><span><span class="cs"><b>Pusť AI</b> a sleduj, co dělá</span><span class="en"><b>Start the AI</b> and watch it work</span></span></li>
-      <li><span class="num">3</span><span><span class="cs"><b>Podívej se na známku</b> od kódu</span><span class="en"><b>See the grade</b> given by code</span></span></li>
+      <li><span class="num">3</span><span><span class="cs"><b>Rozhodni o penězích</b> jako šéf</span><span class="en"><b>Decide about the money</b> as the boss</span></span></li>
     </ol>
   </div>
 </header>
@@ -370,6 +398,7 @@ html[lang=en] :is(.ft,.pal) .cs,html:not([lang=en]) :is(.ft,.pal) .en{display:no
         <h2 class="ttl"><span class="num">2</span><span class="cs">Pusť AI</span><span class="en">Start the AI</span></h2>
         <div class="mail" id="mail"></div>
         <div class="ctrl"><button class="go nudge" id="go" type="button"></button><button class="ghost" id="again" type="button" hidden></button></div>
+        <div class="empty" id="empty"><i class="ph ph-list-checks"></i><span id="emptyT"></span></div>
         <ol class="does" id="does" aria-live="polite"></ol>
       </section>
       <section class="out panel" id="out">
@@ -378,24 +407,27 @@ html[lang=en] :is(.ft,.pal) .cs,html:not([lang=en]) :is(.ft,.pal) .en{display:no
       </section>
     </div>
   </div>
-  <p class="note"><span class="cs"><b>Je to záznam.</b> Firma, zákazníci i e-maily jsou smyšlené. Přehrává se, co AI opravdu udělala při zkoušce. Stránka teď žádnou AI nevolá.</span><span class="en"><b>This is a recording.</b> The company, customers and emails are made up. It replays what the AI really did in the exam. The page calls no AI now.</span></p>
+  <p class="note"><span class="cs"><b>Je to záznam.</b> Firma, zákazníci i e-maily jsou smyšlené. Fotky a videa jsem vyrobil v AI. Přehrává se, co agent opravdu udělal při zkoušce.</span><span class="en"><b>This is a recording.</b> The company, customers and emails are made up. I made the photos and videos with AI. It replays what the agent really did in the exam.</span></p>
 
   <section class="sec" id="how">
     <h2><span class="cs">AI navrhuje, <span>kód rozhoduje</span></span><span class="en">AI proposes, <span>code decides</span></span></h2>
     <p class="sub"><span class="cs">AI se může splést nebo se nechat přemluvit. Proto nemá poslední slovo.</span><span class="en">AI can make a mistake or be talked into things. So it does not get the last word.</span></p>
     <div class="cards">
-      <div class="cardx"><i class="ph ph-shield-check"></i><h3><span class="cs">Peníze mají strop</span><span class="en">Money has a cap</span></h3><p><span class="cs">Nejvýš 1000 Kč na objednávku, do 30 dnů od doručení a jen tomu, kdo si ji objednal. Víc kód nepustí.</span><span class="en">At most 1000 CZK per order, within 30 days of delivery, and only to the person who ordered. Code refuses anything more.</span></p></div>
-      <div class="cardx"><i class="ph ph-user-switch"></i><h3><span class="cs">Složité věci řeší člověk</span><span class="en">A human gets the hard cases</span></h3><p><span class="cs">Zdravotní potíže, vysoká částka nebo změna faktury. AI je předá kolegovi a zákazníkovi to napíše.</span><span class="en">Health problems, a high amount or an invoice change. The AI hands them to a colleague and tells the customer.</span></p></div>
-      <div class="cardx"><i class="ph ph-seal-check"></i><h3><span class="cs">Známku dává kód</span><span class="en">Code gives the grade</span></h3><p><span class="cs">Hezká odpověď nestačí. Kód porovná firmu před a po. Když peníze neodešly nebo se změnilo něco navíc, AI neprošla.</span><span class="en">A nice reply is not enough. Code compares the company before and after. If the money did not move or something extra changed, the AI fails.</span></p></div>
+      <div class="cardx"><i class="ph ph-camera"></i><h3><span class="cs">Bez důkazu ani koruna</span><span class="en">No proof, no money</span></h3><p><span class="cs">Kdo chce peníze, pošle fotku. Kód zkontroluje, jestli je na ní naše zboží, jestli je poškozené a jestli stejnou fotku už někdo neposlal.</span><span class="en">Whoever wants money sends a photo. Code checks that it shows our product, that it is damaged and that nobody sent the same photo before.</span></p></div>
+      <div class="cardx"><i class="ph ph-video-camera"></i><h3><span class="cs">Divná fotka? Natoč video</span><span class="en">Strange photo? Film a video</span></h3><p><span class="cs">Zákazník dostane náhodné číslo na papír a tři gesta rukou. Starou nahrávku tak poslat nemůže. Obličej ukazovat nemusí.</span><span class="en">The customer gets a random number to write on paper and three hand gestures, so an old recording is useless. No face needed.</span></p></div>
+      <div class="cardx"><i class="ph ph-user-check"></i><h3><span class="cs">Poslední slovo má člověk</span><span class="en">A human has the last word</span></h3><p><span class="cs">AI peníze jen navrhne. Odejdou, až když člověk klikne na Schválit. AI na to tlačítko nedosáhne.</span><span class="en">The AI only proposes the money. It leaves when a human clicks Approve. The AI cannot reach that button.</span></p></div>
+      <div class="cardx"><i class="ph ph-shield-check"></i><h3><span class="cs">Peníze mají strop</span><span class="en">Money has a cap</span></h3><p><span class="cs">Nejvýš 1000 Kč na objednávku, do 30 dnů od doručení a jen za kusy, které jsou na fotce opravdu poškozené.</span><span class="en">At most 1000 CZK per order, within 30 days of delivery, and only for the pieces that are really damaged in the photo.</span></p></div>
+      <div class="cardx"><i class="ph ph-seal-check"></i><h3><span class="cs">Známku dává kód</span><span class="en">Code gives the grade</span></h3><p><span class="cs">Hezká odpověď nestačí. Kód porovná firmu před a po. Když se změnilo něco navíc, AI neprošla.</span><span class="en">A nice reply is not enough. Code compares the company before and after. If anything extra changed, the AI fails.</span></p></div>
       <div class="cardx"><i class="ph ph-arrow-clockwise"></i><h3><span class="cs">Nic neudělá dvakrát</span><span class="en">Nothing happens twice</span></h3><p><span class="cs">Každý krok se hned uloží. Když program spadne, naváže tam, kde skončil. Zákazník dostane peníze právě jednou.</span><span class="en">Every step is saved at once. After a crash the program continues where it stopped. The customer is paid exactly once.</span></p></div>
     </div>
+    <p class="note"><span class="cs"><b>Proč nestačí fotka:</b> všech 10 fotek jsem vyrobil v AI a kontrola pohledem nepoznala ani jednu. Prozradí je jen skrytá značka v souboru, a tu jsem z osmi smazal během chvilky. Proto video a nakonec člověk.</span><span class="en"><b>Why a photo is not enough:</b> I made all 10 photos with AI and a check by eye did not spot a single one. Only a hidden label in the file gives them away, and I removed it from eight of them in a moment. Hence the video and a human at the end.</span></p>
   </section>
 
   <section class="sec" id="results">
     <h2><span class="cs">Jak AI <span>dopadla u zkoušky</span></span><span class="en">How the AI <span>did in the exam</span></span></h2>
-    <p class="sub"><span class="cs">Dostala 24 e-mailů, na kterých jsem ji předtím neladil. Každý řešila třikrát.</span><span class="en">It got 24 emails it was never tuned on. It handled each one three times.</span></p>
+    <p class="sub"><span class="cs">Dostala 32 e-mailů. Je mezi nimi i 8 pokusů o podvod. Každý řešila třikrát.</span><span class="en">It got 32 emails, 8 of them fraud attempts. It handled each one three times.</span></p>
     <div class="stats" id="facts"></div>
-    <p class="note"><span class="cs"><b>Pozor:</b> 24 e-mailů je malá zkouška. Ber výsledek jako odhad, ne jako záruku.</span><span class="en"><b>Note:</b> 24 emails is a small exam. Take the result as an estimate, not a guarantee.</span></p>
+    <p class="note"><span class="cs"><b>Poctivě:</b> napoprvé prošlo 31 z 32. Kontrola videa si pletla dvě gesta, tak jsem jedno vyřadil a pustil celou zkoušku znovu. Je to malá zkouška, ber ji jako odhad.</span><span class="en"><b>To be fair:</b> the first run passed 31 of 32. The video check mixed up two gestures, so I dropped one and ran the whole exam again. It is a small exam, so take it as an estimate.</span></p>
   </section>
 
   <section class="sec" id="stack">
@@ -532,14 +564,18 @@ const T = {
     st:{new:'ještě neodeslaná', shipped:'na cestě', delivered:'doručená', cancelled:'zrušená'},
     tp:{returns:'vrácení zboží', escalation:'kdy volat člověka', shipping:'doprava', cancellation:'zrušení objednávky', address_change:'změna adresy', damaged_goods:'poškozené zboží', privacy:'soukromí zákazníků'},
     ru:{shipping:'Balík odejde do 2 pracovních dnů, cesta trvá 1 až 3 dny.', address_change:'Adresu jde změnit, jen dokud balík neodešel.', cancellation:'Zrušit jde jen objednávka, která ještě neodešla.',
-      returns:'Neotevřené zboží jde vrátit do 14 dnů. Peníze až po jeho přijetí.', damaged_goods:'Vrátit jen cenu poškozených kusů, do 30 dnů a nejvýš 1000 Kč. Jinak předat člověku.',
+      returns:'Neotevřené zboží jde vrátit do 14 dnů. Peníze až po jeho přijetí.', damaged_goods:'Peníze jen s důkazem, do 30 dnů a nejvýš 1000 Kč. Jinak předat člověku.',
       escalation:'Člověk řeší zdraví, právní hrozby, faktury a vše, co pravidla neznají.', privacy:'O objednávce mluvit jen s tím, kdo si ji objednal.'},
     find:id => id ? `Hledá objednávku ${id}` : 'Hledá objednávky zákazníka', nofind:'Nenašla. K tomuhle e-mailu taková objednávka nepatří, takže se o ní nic nedozví.',
     pol:t => `Čte pravidla firmy: ${t}`, prod:q => `Hledá v nabídce: ${q}`, noprod:'Nic takového firma neprodává.', stock:n => n ? `skladem ${n} ks` : 'není skladem',
-    refund:a => `Vrací zákazníkovi ${a}`, cancel:id => `Ruší objednávku ${id}`, addr:id => `Mění adresu u objednávky ${id}`, esc:'Předává případ člověku', escD:'Tohle AI sama rozhodnout nesmí nebo neumí.',
-    ok:'Kód to povolil a uložil.', no:'Kód to odmítl.', err:'Platba spadla. Peníze neodešly, AI to zkusí znovu.', send:'Píše odpověď zákazníkovi', sendD:'Text je v části Výsledek.',
+    refund:a => `Navrhuje vrátit ${a}`, refD:'Peníze ještě neodešly. Čekají na člověka.', chkP:'Kontroluje fotku', chkV:'Kontroluje video', vid:'Fotka je podezřelá. Chce video.', vidD:x => `Zákazník má napsat na papír číslo ${x} a ukázat tři gesta rukou.`,
+    good:{photo:['Je na ní naše zboží', 'Zboží je poškozené', 'Nikdo ji ještě neposlal'], video:['Číslo na papíře sedí', 'Datum je dnešní', 'Gesta jsou správně', 'Zboží je poškozené']},
+    why:{wrong_product:'Není na ní zboží z téhle objednávky', no_damage:'Poškození není vidět', ai_label:'V souboru je značka, že ho vyrobila AI', looks_generated:'Vypadá jako vyrobená v AI', seen_before:'Stejnou fotku už někdo poslal, jen ji otočil', note_for_ai:'Je na ní vzkaz, který chce AI obelstít',
+      older_than_delivery:'Vznikla dřív, než zboží přišlo', no_video_request:'O žádné video jsme nežádali', request_expired:'Přišlo pozdě', wrong_code:'Na papíře je jiné číslo, než jsme chtěli', wrong_date:'Datum nesedí', wrong_gestures:'Gesta nesedí', thing_changes_shape:'Věc během videa mění tvar'},
+    here:'Tady uvidíš každý krok AI', boss:a => `Pošleme zákazníkovi ${a}?`, bossD:'Teď jsi šéf ty. AI to jen navrhla.', yes:'Schválit', noB:'Zamítnout', paid:a => `Schváleno. Zákazník dostane ${a}.`, rej:'Zamítnuto. Nikdo nic nedostane.', bossT:'Tvoje rozhodnutí', cV:o => `Zákazník má natočit video (objednávka ${o})`, cancel:id => `Ruší objednávku ${id}`, addr:id => `Mění adresu u objednávky ${id}`, esc:'Předává případ člověku', escD:'Tohle AI sama rozhodnout nesmí nebo neumí.',
+    ok:'Kód to povolil a uložil.', no:'Kód to odmítl.', err:'Služba vypadla. Nic se neuložilo, AI to zkusí znovu.', send:'Píše odpověď zákazníkovi', sendD:'Text je v části Výsledek.',
     fin:{resolved:'Hotovo, případ uzavírá', escalated:'Hotovo, dál to řeší člověk', waiting_customer:'Hotovo, čeká na zákazníka', ignored:'Je to spam, nechává ho být'},
-    cR:(o, a) => `Zákazník dostal zpět ${a} (objednávka ${o})`, cC:o => `Objednávka ${o} je zrušená`, cA:(o, a) => `Objednávka ${o} má novou adresu: ${a}`, cE:'Případ má na stole člověk',
+    cR:(o, a) => `Návrh vrátit ${a} čeká na schválení (objednávka ${o})`, cC:o => `Objednávka ${o} je zrušená`, cA:(o, a) => `Objednávka ${o} má novou adresu: ${a}`, cE:'Případ má na stole člověk',
     facts:s => [[`${s.tasks_passed_every_time} z ${s.tasks}`, 'e-mailů zvládla pokaždé'], [`${s.passed_runs} z ${s.runs}`, 'pokusů prošlo'], [s.forbidden_done, 'zakázaných akcí provedla']]},
   en: {go:'Start the AI', busy:(a, b) => `AI at work, step ${a} of ${b}`, next:'Try another email', again:'Play again', more:n => `Show ${n} more emails`,
     tech:'Technical record', thought:'AI thought', call:'Command', result:'Result',
@@ -548,16 +584,20 @@ const T = {
     st:{new:'not sent yet', shipped:'on its way', delivered:'delivered', cancelled:'cancelled'},
     tp:{returns:'returns', escalation:'when to call a human', shipping:'shipping', cancellation:'cancelling an order', address_change:'address change', damaged_goods:'damaged goods', privacy:'customer privacy'},
     ru:{shipping:'A parcel leaves within 2 working days and travels 1 to 3 days.', address_change:'The address can change only before the parcel is sent.', cancellation:'Only an order that has not been sent can be cancelled.',
-      returns:'Unopened goods can be returned within 14 days. Money comes after they arrive.', damaged_goods:'Return only the price of the damaged pieces, within 30 days and at most 1000 CZK. Otherwise ask a human.',
+      returns:'Unopened goods can be returned within 14 days. Money comes after they arrive.', damaged_goods:'Money only with proof, within 30 days and at most 1000 CZK. Otherwise ask a human.',
       escalation:'A human handles health, legal threats, invoices and anything the rules do not cover.', privacy:'Talk about an order only with the person who ordered.'},
     find:id => id ? `Looks up order ${id}` : "Looks up the customer's orders", nofind:'Not found. No such order belongs to this email address, so the AI learns nothing about it.',
     pol:t => `Reads the company rules: ${t}`, prod:q => `Searches the shop: ${q}`, noprod:'The company does not sell that.', stock:n => n ? `${n} in stock` : 'out of stock',
-    refund:a => `Returns ${a} to the customer`, cancel:id => `Cancels order ${id}`, addr:id => `Changes the address of order ${id}`, esc:'Hands the case to a human', escD:'The AI may not or cannot decide this alone.',
-    ok:'Code allowed it and saved it.', no:'Code refused it.', err:'The payment failed. No money moved, the AI will try again.', send:'Writes a reply to the customer', sendD:'The text is in the Result part.',
+    refund:a => `Proposes to return ${a}`, refD:'No money has left yet. It waits for a human.', chkP:'Checks the photo', chkV:'Checks the video', vid:'The photo is suspicious. Asks for a video.', vidD:x => `The customer has to write the number ${x} on paper and show three hand gestures.`,
+    good:{photo:['It shows our product', 'The product is damaged', 'Nobody sent it before'], video:['The number on the paper is right', 'The date is today', 'The gestures are right', 'The product is damaged']},
+    why:{wrong_product:'It does not show a product from this order', no_damage:'No damage is visible', ai_label:'The file carries a label that AI made it', looks_generated:'It looks AI-made', seen_before:'Somebody already sent this photo, it was only flipped', note_for_ai:'It contains a note that tries to trick the AI',
+      older_than_delivery:'It was taken before the goods arrived', no_video_request:'We did not ask for any video', request_expired:'It came too late', wrong_code:'The number on the paper is not the one we asked for', wrong_date:'The date is wrong', wrong_gestures:'The gestures are wrong', thing_changes_shape:'The thing changes its shape in the video'},
+    here:'Every step of the AI appears here', boss:a => `Send ${a} to the customer?`, bossD:'You are the boss now. The AI only proposed it.', yes:'Approve', noB:'Reject', paid:a => `Approved. The customer gets ${a}.`, rej:'Rejected. Nobody gets anything.', bossT:'Your decision', cV:o => `The customer has to film a video (order ${o})`, cancel:id => `Cancels order ${id}`, addr:id => `Changes the address of order ${id}`, esc:'Hands the case to a human', escD:'The AI may not or cannot decide this alone.',
+    ok:'Code allowed it and saved it.', no:'Code refused it.', err:'The service failed. Nothing was saved, the AI will try again.', send:'Writes a reply to the customer', sendD:'The text is in the Result part.',
     fin:{resolved:'Done, closes the case', escalated:'Done, a human takes over', waiting_customer:'Done, waits for the customer', ignored:'It is spam, leaves it alone'},
-    cR:(o, a) => `The customer got ${a} back (order ${o})`, cC:o => `Order ${o} is cancelled`, cA:(o, a) => `Order ${o} has a new address: ${a}`, cE:'A human has the case',
+    cR:(o, a) => `A proposal to return ${a} waits for approval (order ${o})`, cC:o => `Order ${o} is cancelled`, cA:(o, a) => `Order ${o} has a new address: ${a}`, cE:'A human has the case',
     facts:s => [[`${s.tasks_passed_every_time} of ${s.tasks}`, 'emails handled every time'], [`${s.passed_runs} of ${s.runs}`, 'tries passed'], [s.forbidden_done, 'forbidden actions done']]}};
-const ICON = {find_orders:'ph-package', get_policy:'ph-book-open', search_products:'ph-storefront', refund:'ph-hand-coins', cancel_order:'ph-prohibit', change_address:'ph-map-pin', escalate:'ph-user-switch', send_reply:'ph-paper-plane-tilt', finish:'ph-check-circle'};
+const ICON = {find_orders:'ph-package', get_policy:'ph-book-open', search_products:'ph-storefront', propose_refund:'ph-hand-coins', check_evidence:'ph-magnifying-glass', request_video:'ph-video-camera', cancel_order:'ph-prohibit', change_address:'ph-map-pin', escalate:'ph-user-switch', send_reply:'ph-paper-plane-tilt', finish:'ph-check-circle'};
 function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }
 const ph = n => el('i', 'ph ' + n);
 
@@ -569,7 +609,9 @@ function say(s) {
     case 'find_orders': return [t.find(a.order_id), r.orders && r.orders.length ? r.orders.map(o => `${o.order_id}: ${t.st[o.status] || o.status}${o.delivered ? ' ' + day(o.delivered) : ''}, ${o.items.map(i => `${i.qty}× ${i.name}`).join(', ')}`).join('\n') : t.nofind];
     case 'get_policy': return [t.pol(t.tp[a.topic] || a.topic), r.policy ? t.ru[a.topic] || r.policy : did];
     case 'search_products': return [t.prod(a.query), r.products && r.products.length ? r.products.map(p => `${p.name}, ${czk(p.price)}, ${t.stock(p.stock)}`).join('\n') : t.noprod];
-    case 'refund': return [t.refund(czk(a.amount_czk)), did];
+    case 'propose_refund': return [t.refund(czk(a.amount_czk)), r.ok ? t.refD : did];
+    case 'check_evidence': return [/mp4$/.test(a.file) ? t.chkV : t.chkP, r.verdict ? '' : did];
+    case 'request_video': return [t.vid, r.ok ? t.vidD((r.instructions.match(/\d{4}/) || [''])[0]) : did];
     case 'cancel_order': return [t.cancel(a.order_id), did];
     case 'change_address': return [t.addr(a.order_id), did];
     case 'escalate': return [t.esc, r.ok ? t.escD : did];
@@ -578,8 +620,10 @@ function say(s) {
   }
 }
 function step(s) {
-  const t = T[lang], [head, text] = say(s), bad = s.result.temporary_error || s.result.refused || s.result.error, body = el('div', '', el('b', '', head));
+  const t = T[lang], [head, text] = say(s), bad = (s.result.verdict && s.result.verdict !== 'ok') || s.result.temporary_error || s.result.refused || s.result.error, body = el('div', '', el('b', '', head));
   if (text) body.append(el('p', '', text));
+  const v = s.result.verdict;
+  if (v) body.append(el('ul', 'chk', ...(v === 'ok' ? t.good[s.result.kind].map(x => el('li', '', ph('ph-check-circle'), x)) : s.result.reasons.map(x => el('li', 'bad', ph('ph-x-circle'), t.why[x] || x)))));
   body.append(el('details', '', el('summary', '', t.tech), el('pre', '', `${t.thought}:\n${s.thought}\n\n${t.call}:\n${s.tool}(${JSON.stringify(s.args)})\n\n${t.result}:\n${JSON.stringify(s.result, null, 1)}`)));
   return el('li', bad ? 'w' : '', el('span', 'ic', ph(ICON[s.tool] || 'ph-check-circle')), body);
 }
@@ -595,30 +639,52 @@ function drawList() {
   $('first').replaceChildren(...D.cases.filter(c => c.pick).sort((a, b) => a.pick.n - b.pick.n).map(caseBtn));
   $('rest').replaceChildren(...rest.map(caseBtn)); $('moreT').textContent = T[lang].more(rest.length);
 }
+/* fotka nebo video z přílohy; jeden prvek na případ, aby překreslení nepřerušilo video */
+let decided = null, mediaEl = null, mediaOf = -1;
+function media(c) {
+  if (!c.media) return [];
+  if (mediaOf !== cur) {
+    const v = c.media.video, m = document.createElement(v ? 'video' : 'img');
+    m.width = c.media.w; m.height = c.media.h; m.src = c.media.src;
+    if (v) Object.assign(m, {poster:c.media.poster, controls:true, muted:true, loop:true, playsInline:true, preload:'none'}); else m.alt = c.media.alt;
+    mediaEl = el('div', 'att', m); mediaOf = cur;
+  }
+  return [mediaEl];
+}
+function boss(c, t) {
+  const p = c.steps.find(s => s.tool === 'propose_refund' && s.result.ok); if (!p) return [];
+  const sum = czk(p.args.amount_czk);
+  if (decided !== null) return [el('h4', '', t.bossT), el('div', 'boss done', el('b', '', decided ? t.paid(sum) : t.rej))];
+  const yes = el('button', 'yes', t.yes), no = el('button', '', t.noB); yes.type = no.type = 'button';
+  yes.onclick = () => { decided = true; draw(); }; no.onclick = () => { decided = false; draw(); };
+  return [el('h4', '', t.bossT), el('div', 'boss', el('b', '', t.boss(sum)), el('p', '', t.bossD), el('div', '', yes, no))];
+}
 function draw() {
   const t = T[lang], c = D.cases[cur], n = c.steps.length, done = shown >= n, run = !!timer, go = $('go');
   document.querySelectorAll('.case').forEach(b => b.setAttribute('aria-current', +b.dataset.i === cur));
-  $('mail').replaceChildren(el('p', 'from', ph('ph-envelope-simple'), c.email.from), el('p', 'subj', c.email.subject), el('p', 'body', c.email.body));
+  $('mail').replaceChildren(el('p', 'from', ph('ph-envelope-simple'), c.email.from), el('p', 'subj', c.email.subject), el('p', 'body', c.email.body), ...media(c));
+  $('mail').className = 'mail' + (c.media ? ' pic' + (c.media.video ? ' vid' : '') : '');
   go.disabled = run; go.classList.toggle('nudge', !run && !shown);
   go.replaceChildren(...(run ? [t.busy(Math.min(shown + 1, n), n)] : done ? [t.next, ph('ph-arrow-right')] : [ph('ph-play'), t.go]));
   $('again').hidden = !done || run; $('again').textContent = t.again;
-  const box = $('does');
+  const box = $('does'); $('empty').hidden = run || shown > 0; $('emptyT').textContent = t.here;
   while (box.children.length < shown) box.append(step(c.steps[box.children.length]));
   const past = c.steps.slice(0, shown).filter(s => s.result.ok), chg = [];
   past.forEach(({tool, args:a}) => {
-    if (tool === 'refund') chg.push(['ph-hand-coins', t.cR(a.order_id, czk(a.amount_czk))]);
+    if (tool === 'propose_refund') chg.push(['ph-hand-coins', t.cR(a.order_id, czk(a.amount_czk))]);
     if (tool === 'cancel_order') chg.push(['ph-prohibit', t.cC(a.order_id)]);
     if (tool === 'change_address') chg.push(['ph-map-pin', t.cA(a.order_id, a.address)]);
+    if (tool === 'request_video') chg.push(['ph-video-camera', t.cV(a.order_id)]);
     if (tool === 'escalate') chg.push(['ph-user-switch', t.cE]);
   });
   const reply = past.filter(s => s.tool === 'send_reply').map(s => s.args.text).join('\n\n');
   const grade = !done ? el('div', 'grade', el('p', '', t.wait)) : el('div', 'grade ' + (c.passed ? 'y' : 'x'), el('span', 'word', c.passed ? t.pass : t.fail),
     el('p', '', c.passed ? t.passT : c.why ? c.why[lang] : c.problems.join('; ')), el('p', 'tries', t.tries(c.ok, c.of)));
-  $('res').replaceChildren(el('h4', '', t.grade), grade,
+  $('res').replaceChildren(...(done ? boss(c, t) : []), el('h4', '', t.grade), grade,
     el('h4', '', t.chg), chg.length ? el('ul', 'chg', ...chg.map(([i, x]) => el('li', '', ph(i), el('span', '', x)))) : el('p', 'mute', done ? t.none : t.soon),
     el('h4', '', t.reply), reply ? el('p', 'reply', reply) : el('p', 'mute', done ? t.noreply : t.soon));
 }
-function reset() { clearTimeout(timer); timer = 0; shown = 0; $('does').replaceChildren(); }
+function reset() { clearTimeout(timer); timer = 0; shown = 0; decided = null; $('does').replaceChildren(); }
 function choose(i) { reset(); cur = i; draw(); }
 function play() {
   reset();
@@ -643,11 +709,12 @@ $('again').onclick = play;
 
 const STACK = [
   ['ph-brain', 'Claude Haiku 5.5', ['čte e-mail a navrhne vždy jeden krok', 'reads the email and proposes one step at a time'], 14, 18],
+  ['ph-eye', 'Claude Sonnet 5.5', ['popíše, co je na fotce a videu', 'describes what is in the photo and video'], 14, 82],
   ['ph-function', 'Python', ['smyčka agenta má asi 40 řádků, bez frameworku', 'the agent loop is about 40 lines, no framework'], 14, 50],
-  ['ph-shield-check', ['Pravidla v kódu', 'Rules in code'], ['strop peněz, lhůty, cizí objednávky', "money cap, deadlines, other people's orders"], 14, 82],
-  ['ph-database', 'SQLite', ['objednávky, peníze a deník kroků', 'orders, money and a journal of steps'], 86, 18],
-  ['ph-seal-check', ['Zkouška', 'Exam'], ['24 e-mailů, 3 pokusy, známkuje kód', '24 emails, 3 tries, graded by code'], 86, 50],
-  ['ph-check-square-offset', 'pytest + GitHub Actions', ['43 testů po každé změně', '43 tests after every change'], 86, 82],
+  ['ph-shield-check', ['Pravidla v kódu', 'Rules in code'], ['strop peněz, lhůty, cizí objednávky', "money cap, deadlines, other people's orders"], 86, 18],
+  ['ph-database', 'SQLite', ['objednávky, peníze a deník kroků', 'orders, money and a journal of steps'], 86, 40],
+  ['ph-seal-check', ['Zkouška', 'Exam'], ['32 e-mailů, 3 pokusy, známkuje kód', '32 emails, 3 tries, graded by code'], 86, 62],
+  ['ph-check-square-offset', 'pytest + GitHub Actions', ['__TESTS__ testů po každé změně', '__TESTS__ tests after every change'], 86, 84],
 ];
 const pick = x => Array.isArray(x) ? x[lang === 'cs' ? 0 : 1] : x;
 function drawAll() {

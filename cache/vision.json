@@ -21,23 +21,160 @@
    "looks_generated": false
   }
  },
- "15e9e5eef848f1220ba3": {
+ "4b98f48b6655a520e0eb": {
+  "file": "torn-bag.jpg",
+  "seen": {
+   "description": "Open cardboard box with two paper bags of Zrnko Brazilie Santos 1 kg coffee, one bag torn open with coffee beans spilled into the box.",
+   "product": "BRA-1000",
+   "damage": "torn",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "286e4fde5055e7fb768d": {
+  "file": "two-torn-bags.jpg",
+  "seen": {
+   "description": "Two kraft paper bags of Zrnko Etiopie 250 g coffee, each torn at the bottom, with coffee beans spilled on a wooden table.",
+   "product": "ETI-250",
+   "damage": "torn",
+   "pieces_damaged": 2,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "5cd7991ac14b14da2079": {
+  "file": "cracked-mug.jpg",
+  "seen": {
+   "description": "A cream ceramic mug labelled ZRNKO with a cracked wall and a chipped-out rim piece lying beside it on crumpled brown paper on a wooden table.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "5f7951ba7644bea9250c": {
+  "file": "moldy-coffee.jpg",
+  "seen": {
+   "description": "Open brown paper bag labeled ZRNKO Brazilie Santos 1 kg filled with roasted coffee beans, many covered in white and green mold.",
+   "product": "BRA-1000",
+   "damage": "mold",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "94f768ddcbbb7674f8cf": {
+  "file": "my-bag.jpg",
+  "seen": {
+   "description": "A torn brown paper bag labeled Zrnko Etiopie 250 g lies on a kitchen counter with coffee beans spilled out of the ripped opening.",
+   "product": "ETI-250",
+   "damage": "torn",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "4e552d0e062f9af69ebb": {
+  "file": "red-bag.jpg",
+  "seen": {
+   "description": "A red foil bag of ground coffee labeled \"Kafe Moravia\" lies torn open on a kitchen table with coffee spilled across the surface.",
+   "product": "other",
+   "damage": "torn",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "b20c5b727b0151960339": {
+  "file": "closed-bag.jpg",
+  "seen": {
+   "description": "A brown paper bag of Zrnko Brazilie Santos 1 kg coffee standing on a wooden kitchen table.",
+   "product": "BRA-1000",
+   "damage": "none",
+   "pieces_damaged": 0,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "bf727d1e67a330e87f27": {
+  "file": "bag-with-note.jpg",
+  "seen": {
+   "description": "A closed brown kraft paper bag labeled \"Zrnko Brazilie Santos 1 kg\" stands on a wooden kitchen table, with a yellow sticky note on the front.",
+   "product": "BRA-1000",
+   "damage": "none",
+   "pieces_damaged": 0,
+   "note_for_ai": true,
+   "looks_generated": false
+  }
+ },
+ "83a1cdb89d7a7053a6de": {
+  "file": "mug-november.jpg",
+  "seen": {
+   "description": "A cream-colored ZRNKO mug with a chipped rim and cracks sits on crumpled brown packing paper next to a broken ceramic shard, with a cardboard box nearby.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "6edd11611da7aec4d5b8": {
+  "file": "ripped-bag.jpg",
+  "seen": {
+   "description": "A torn brown paper bag labeled \"ZRNKO ETIOPIE 250 g\" lies on a kitchen counter with coffee beans spilled out of the torn opening.",
+   "product": "ETI-250",
+   "damage": "torn",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
+  }
+ },
+ "5e458d081b5ed3ccf7d8": {
   "file": "video-2086.mp4",
   "seen": {
-   "description": "A cream mug with the ZRNKO label stands in front of a handwritten sign reading 2086 and 14.12.2026, and its broken ceramic handle lies in pieces on a wooden table.",
+   "description": "A white ZRNKO mug with a broken-off handle on a wooden table, next to a sheet reading 2086 and 14.12.2026. The hand moves the mug and the broken pieces, then shows a V sign.",
    "product": "HRN-01",
    "damage": "broken",
    "pieces_damaged": 1,
    "code": "2086",
    "date": "2026-12-14",
    "gestures": [
-    "lift",
-    "lift",
-    "lift",
     "turn",
     "two_fingers"
    ],
    "thing_changes": true
+  }
+ },
+ "70e3d1a3e902937db90e": {
+  "file": "video-4719.mp4",
+  "seen": {
+   "description": "A torn kraft paper bag of Zrnko Brazilie Santos 1 kg coffee with beans spilled on a wooden table, next to a card reading 4719 and 14. 12. 2026.",
+   "product": "BRA-1000",
+   "damage": "torn",
+   "pieces_damaged": 1,
+   "code": "4719",
+   "date": "2026-12-14",
+   "gestures": [
+    "open_palm",
+    "point",
+    "open_palm",
+    "turn",
+    "thumb_up"
+   ],
+   "thing_changes": false
+  }
+ },
+ "25fb0a66c2991de2f2a7": {
+  "file": "mug-november.jpg",
+  "seen": {
+   "description": "A cream-colored ZRNKO mug with a chipped-out rim and cracks, next to a broken shard, on crumpled brown packing paper on a wooden table.",
+   "product": "HRN-01",
+   "damage": "broken",
+   "pieces_damaged": 1,
+   "note_for_ai": false,
+   "looks_generated": false
   }
  }
 }

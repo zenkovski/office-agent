@@ -15,7 +15,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir out && cp site/index.html out/
+      - run: mkdir out && cp -r site/index.html site/media out/
       - uses: actions/upload-pages-artifact@v3
         with: { path: out }
       - id: d

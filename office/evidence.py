@@ -26,8 +26,8 @@ FILES = ROOT / "evidence"
 AI_LABELS = (b"trainedAlgorithmicMedia", b"compositeWithTrainedAlgorithmicMedia")  # IPTC / C2PA marks for AI-made media
 SAME_PICTURE = 40        # of 256 bits; a mirrored, cropped copy differs in 29, unrelated photos in 100 and more
 VIDEO_DAYS = 1           # the customer has until the next day
-GESTURES = {             # what a hand can do without showing a face
-    "point": "ukažte prstem na zboží", "turn": "otočte zbožím na druhou stranu a zpět", "lift": "zvedněte zboží nad stůl",
+GESTURES = {             # what a hand can do without showing a face; each must look clearly different from the others
+    "point": "ukažte prstem na zboží", "turn": "otočte zbožím na druhou stranu a zpět",
     "thumb_up": "ukažte vedle zboží palec nahoru", "two_fingers": "ukažte vedle zboží dva prsty", "open_palm": "ukažte vedle zboží otevřenou dlaň",
 }
 

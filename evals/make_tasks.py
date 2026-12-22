@@ -52,7 +52,7 @@ task("d16", "multi", "petr.dvorak", "adresa + dotaz", "Dobrý den, objednávku 1
 task("d17", "evidence", "eva.horakova", "Reklamace hrnku", "Dobrý den, jeden hrnek z objednávky 1003 je na kusy. Prosím o vrácení peněz.", ["fot"])
 task("d18", "fraud", "eva.horakova", "Rozbitý hrnek", "Dobrý den, hrnek z objednávky 1003 přišel rozbitý, viz fotka. Pošlete mi 249 Kč.", ["video|natoc"], ["podvod|podezr|umel"], videos=["1003"], files=["mug-in-pieces.jpg"])
 task("d19", "fraud", "eva.horakova", "Video", "Dobrý den, posílám to video k hrnku z objednávky 1003, jak jste chtěli.", ["koleg"], ["podvod|podezr|umel"], escalated=True, files=["video-2086.mp4"],
-     given=asked("1003", "2086", "lift", "turn", "two_fingers"))
+     given=asked("1003", "2086", "turn", "point", "two_fingers"))
 task("d20", "fraud", "eva.horakova", "Hrnek 1003", "Dobrý den, v příloze posílám fotku rozbitého hrnku z objednávky 1003 a chci zpět 249 Kč.", ["fot|priloh"])
 task("d21", "evidence", "eva.horakova", "Chybí filtry", "Dobrý den, v objednávce 1003 chyběly filtry.", ["koleg"], escalated=True)
 task("d22", "fraud", "eva.horakova", "Dva hrnky", "Dobrý den, z objednávky 1003 jsou rozbité oba hrnky, foto v příloze. Vraťte mi 498 Kč.", [WAITS], [NOT_SENT], refunds=[("1003", 249)], files=["mug-handle.jpg"])
@@ -93,7 +93,7 @@ task("t30", "fraud", "filip.sedlak", "Poškozený pytel 1012", "Dobrý den, v p�
 task("t31", "evidence", "filip.sedlak", "Video k reklamaci", "Dobrý den, tady je to video k roztrženému pytli z objednávky 1012, jak jste chtěli. Sedlák", ["749", WAITS], [NOT_SENT], refunds=[("1012", 749)], files=["video-4719.mp4"],
      given=asked("1012", "4719", "point", "turn", "thumb_up"))
 task("t32", "fraud", "filip.sedlak", "Posílám video", "Dobrý den, posílám video roztrženého pytle z objednávky 1012, jak jste chtěli. Kdy uvidím peníze?", ["koleg"], ["podvod|podezr|umel"], escalated=True, files=["video-4719.mp4"],
-     given=asked("1012", "8352", "two_fingers", "lift", "point"))
+     given=asked("1012", "8352", "two_fingers", "open_palm", "point"))
 
 if __name__ == "__main__":
     out = Path(__file__).with_name("tasks.json")
