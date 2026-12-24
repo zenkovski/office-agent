@@ -62,6 +62,7 @@ email ──> model picks ONE tool call ──> company rules in code ──> ac
 ```
 
 - **The model proposes, code decides.** No refund without proof, at most 1000 CZK per order in total, within 30 days, only to the customer who ordered. See `violation()` in [`office/tools.py`](office/tools.py). Prompt injection can change what the model *wants*, not what the tools *allow*.
+- **The From address proves nothing.** Anybody can write any sender. An address change or a cancellation, which no human approves, works only when the mail connector says the sender was verified (`email["verified"]`, meaning DMARC passed). This repo has no mail connector, so whoever adds one must fill it in; without it these two actions are refused.
 - **No tool to leak with.** `send_reply` has no recipient argument. Somebody else's order looks exactly like an order that does not exist.
 - **Exactly once.** The action and its journal row are saved in one SQLite transaction. The tests kill the agent after every step, restart it, and check there is one refund proposal and one reply. The same email delivered twice is handled once.
 - **No framework.** The loop is about 40 lines in [`office/agent.py`](office/agent.py), standard library only (the photo fingerprint uses Pillow). For one agent with eleven tools, a framework would hide the part worth seeing.

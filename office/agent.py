@@ -8,9 +8,10 @@ from __future__ import annotations
 import json
 import random
 import sqlite3
+from contextlib import suppress
 from typing import Callable, Protocol
 
-from .evidence import FILES
+from .evidence import Unreadable, inspect
 from .tools import TOOLS, ToolError, run_tool
 from .world import TODAY
 
@@ -83,6 +84,8 @@ def handle_email(db: sqlite3.Connection, run_id: str, email: dict, model: Model,
 
     faults: tool -> how many first calls answer with a temporary error (used by the evals).
     on_step: called after each saved step (used by the crash tests).
+    email["verified"]: True only when the mail server proved the sender (DMARC passed). Anybody can write any From address,
+    so without it an address is not changed and an order is not cancelled.
     look: the vision model for attachments, see vision.py.
     rng: fixed video codes for the exam; left out in real use, then the codes come from the system's secure generator.
     """
@@ -94,14 +97,15 @@ def handle_email(db: sqlite3.Connection, run_id: str, email: dict, model: Model,
         tool, args, thought = str(action.get("tool")), action.get("args", {}), str(action.get("thought", ""))
         failed_before = sum(s["tool"] == tool and "temporary_error" in s["result"] for s in steps)
         if tool == "check_evidence" and isinstance(args, dict) and args.get("file") in attachments:
-            look(FILES / args["file"], "video" if args["file"].endswith(".mp4") else "photo")  # slow and cached: do not hold the database lock meanwhile
+            with suppress(Unreadable):  # check_evidence says so to the agent
+                inspect(args["file"], look)  # slow and cached: do not hold the database lock meanwhile
         db.execute("BEGIN IMMEDIATE")
         try:
             if failed_before < (faults or {}).get(tool, 0):
                 result = {"temporary_error": "service not available, nothing was done, try again"}
             else:
                 try:
-                    result = run_tool(db, run_id, email["from"], tool, args, guards, attachments, look, rng)
+                    result = run_tool(db, run_id, email["from"], tool, args, guards, attachments, look, rng, email.get("verified") is True)
                 except ToolError as e:
                     result = {"error": str(e)}
             db.execute("INSERT INTO journal VALUES(?,?,?,?,?,?)",

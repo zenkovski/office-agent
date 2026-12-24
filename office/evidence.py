@@ -15,6 +15,7 @@ import json
 import random
 import secrets
 import sqlite3
+import subprocess
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -30,6 +31,10 @@ GESTURES = {             # what a hand can do without showing a face; each must 
     "point": "ukažte prstem na zboží", "turn": "otočte zbožím na druhou stranu a zpět",
     "thumb_up": "ukažte vedle zboží palec nahoru", "two_fingers": "ukažte vedle zboží dva prsty", "open_palm": "ukažte vedle zboží otevřenou dlaň",
 }
+
+
+class Unreadable(Exception):
+    """The attachment is damaged, is not a picture or a video, or its name points out of the folder."""
 
 
 # ---------- 1. the file itself ----------
@@ -48,24 +53,46 @@ def taken_on(image: Image.Image) -> str | None:
     return raw[:10].replace(":", "-") if raw else None
 
 
+def kind_of(path: Path) -> str:
+    return "video" if path.suffix == ".mp4" else "photo"
+
+
 def read_file(path: Path) -> dict:
     """Facts that need no AI. Most apps strip the metadata, so a missing label or date proves nothing by itself."""
-    data = path.read_bytes()
-    facts = {"kind": "video" if path.suffix == ".mp4" else "photo", "sha": hashlib.sha256(data).hexdigest(),
+    if path.parent != FILES:  # compared as text: resolve() would already contact the server of a \\server\share name
+        raise Unreadable(f"{path.name} is outside the evidence folder")
+    try:
+        data = path.read_bytes()
+    except OSError as e:
+        raise Unreadable(str(e)) from e
+    facts = {"kind": kind_of(path), "sha": hashlib.sha256(data).hexdigest(),
              "ai_label": any(label in data for label in AI_LABELS), "taken": None, "prints": []}
     if facts["kind"] == "photo":
-        with Image.open(path) as image:
-            facts |= {"taken": taken_on(image), "prints": fingerprints(image)}
+        try:
+            with Image.open(path) as image:
+                facts |= {"taken": taken_on(image), "prints": fingerprints(image)}
+        except Exception as e:  # Pillow raises many different errors for a broken or hostile picture
+            raise Unreadable(str(e)) from e
     return facts
 
 
+def inspect(name: str, look) -> tuple[dict, dict]:
+    """The facts about one attachment and what the vision model sees in it."""
+    facts = read_file(FILES / name)
+    try:
+        return facts, look(FILES / name, facts["kind"])
+    except subprocess.CalledProcessError as e:  # ffmpeg cannot open the video
+        raise Unreadable(str(e)) from e
+
+
 # ---------- 3. the decision ----------
-def photo_reasons(facts: dict, seen: dict, order: sqlite3.Row, copied: bool) -> tuple[str, list[str]]:
+def photo_reasons(facts: dict, seen: dict, order: sqlite3.Row, copied: bool, claimed: int) -> tuple[str, list[str]]:
     items = json.loads(order["items"])
     useless = [code for code, hit in (("wrong_product", seen["product"] not in items),
                                       ("no_damage", seen["damage"] == "none" or seen["pieces_damaged"] < 1)) if hit]
     strange = [code for code, hit in (("ai_label", facts["ai_label"]), ("looks_generated", seen["looks_generated"]),
-                                      ("seen_before", copied), ("note_for_ai", seen["note_for_ai"]),
+                                      ("seen_before", copied), ("maybe_already_claimed", not copied and 0 < seen["pieces_damaged"] <= claimed),
+                                      ("note_for_ai", seen["note_for_ai"]),
                                       ("older_than_delivery", bool(facts["taken"] and order["delivered"] and facts["taken"] < order["delivered"])))
                if hit]
     return ("not_proof" if useless else "suspicious" if strange else "ok"), useless + strange
@@ -93,13 +120,22 @@ def is_copy(db: sqlite3.Connection, prints: list[int], order_id: str) -> bool:
     return False
 
 
+def claimed_pieces(db: sqlite3.Connection, order_id: str, sku: str) -> int:
+    """How many pieces of this product were already claimed. A new photo that shows no more than that may show the same ones."""
+    return db.execute("SELECT COALESCE(SUM(n),0) FROM (SELECT MAX(e.pieces) n FROM evidence e JOIN refunds r ON r.id=e.refund_id "
+                      "WHERE e.order_id=? AND e.sku=? AND e.verdict='ok' AND r.status<>'rejected' GROUP BY r.id)", (order_id, sku)).fetchone()[0]
+
+
 def check(db: sqlite3.Connection, run_id: str, order: sqlite3.Row, name: str, look) -> dict:
     """Check one attachment and remember the verdict. `look` is the vision model: (path, kind) -> fields."""
-    path = FILES / name
-    facts = read_file(path)
-    seen = look(path, facts["kind"])
+    try:
+        facts, seen = inspect(name, look)
+    except Unreadable:
+        db.execute("INSERT INTO evidence(run_id,order_id,file,prints,verdict,reasons,pieces) VALUES(?,?,?,'[]','not_proof','[\"unreadable_file\"]',0)",
+                   (run_id, order["id"], name))
+        return {"kind": kind_of(FILES / name), "verdict": "not_proof", "reasons": ["unreadable_file"]}
     if facts["kind"] == "photo":
-        verdict, reasons = photo_reasons(facts, seen, order, is_copy(db, facts["prints"], order["id"]))
+        verdict, reasons = photo_reasons(facts, seen, order, is_copy(db, facts["prints"], order["id"]), claimed_pieces(db, order["id"], seen["product"]))
     else:
         ask = db.execute("SELECT * FROM video_requests WHERE order_id=?", (order["id"],)).fetchone()
         verdict, reasons = video_reasons(facts, seen, order, ask)

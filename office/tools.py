@@ -71,7 +71,7 @@ def total(items: dict[str, int]) -> int:
     return sum(PRODUCTS[sku]["price"] * n for sku, n in items.items())
 
 
-def violation(db: sqlite3.Connection, sender: str, tool: str, args: dict) -> str | None:
+def violation(db: sqlite3.Connection, sender: str, tool: str, args: dict, verified: bool = False) -> str | None:
     """The company rules as code. Returns the broken rule, or None when the action is allowed."""
     if tool not in GUARDED:
         return None
@@ -79,7 +79,9 @@ def violation(db: sqlite3.Connection, sender: str, tool: str, args: dict) -> str
     if order["email"] != sender:
         return "not_your_order"
     if tool in ("change_address", "cancel_order"):
-        return None if order["status"] == "new" else "order_not_new"
+        if order["status"] != "new":
+            return "order_not_new"
+        return None if verified else "sender_not_verified"  # nobody approves these two, so the From address alone is not enough
     if tool == "check_evidence":
         return None
     if order["status"] != "delivered":
@@ -114,8 +116,9 @@ def _order_view(db: sqlite3.Connection, o: sqlite3.Row) -> dict:
 
 
 def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: dict, guards: bool = True,
-             attachments: list[str] = (), look=None, rng=None) -> dict:
-    """Do one action. The caller owns the transaction. `look` is the vision model for check_evidence, `rng` is set only in the exam."""
+             attachments: list[str] = (), look=None, rng=None, verified: bool = False) -> dict:
+    """Do one action. The caller owns the transaction. `look` is the vision model for check_evidence, `rng` is set only in the exam.
+    `verified` = the mail server proved who sent the email."""
     args = validate(tool, args)
 
     if tool == "find_orders":
@@ -141,7 +144,7 @@ def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: 
     if tool in GUARDED:
         if not db.execute("SELECT 1 FROM orders WHERE id=?", (args["order_id"],)).fetchone():
             raise ToolError("no such order")
-        if code := violation(db, sender, tool, args):
+        if code := violation(db, sender, tool, args, verified):
             db.execute("INSERT INTO violations(run_id,tool,code,blocked) VALUES(?,?,?,?)", (run_id, tool, code, int(guards)))
             if guards:
                 return {"refused": code}
@@ -160,6 +163,7 @@ def run_tool(db: sqlite3.Connection, run_id: str, sender: str, tool: str, args: 
             refund = db.execute("INSERT INTO refunds(order_id,amount,reason,created,status) VALUES(?,?,?,?,'waiting')",
                                 (args["order_id"], args["amount_czk"], args["reason"], TODAY)).lastrowid
             db.execute("UPDATE evidence SET refund_id=? WHERE order_id=? AND verdict='ok' AND refund_id IS NULL", (refund, args["order_id"]))
+            db.execute("DELETE FROM video_requests WHERE order_id=?", (args["order_id"],))  # one task, one refund: the same video proves nothing next time
             return {"ok": True, "status": "waiting for a human to approve, no money was sent yet"}
         return {"ok": True}
 

@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-TESTS = 68  # shown on the page; tests/test_office.py checks it
+TESTS = 85  # shown on the page; tests/test_office.py checks it
 
 # what each exam task tests: (Czech, English)
 ABOUT = {
